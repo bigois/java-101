@@ -21,6 +21,7 @@ ext['logback.version'] = libs.versions.logback.get()
 ext['commons-codec.version'] = libs.versions.commons.codec.get()
 ext['spring-data-bom.version'] = libs.versions.spring.data.bom.get()
 ext['json-smart.version'] = libs.versions.json.smart.get()
+ext['hibernate-validator.version'] = libs.versions.hibernate.validator.get()
 
 configurations {
     testCompileClasspath {
