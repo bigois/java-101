@@ -1,9 +1,12 @@
 package br.com.bigois.jpa.dbconnection;
 
 import br.com.bigois.jpa.dbconnection.dao.CourseDao;
+import br.com.bigois.jpa.dbconnection.dao.LessonDao;
 import br.com.bigois.jpa.dbconnection.domain.Course;
+import br.com.bigois.jpa.dbconnection.domain.Lesson;
 import br.com.bigois.jpa.dbconnection.factory.DBConnectionFactory;
 import br.com.bigois.jpa.dbconnection.service.CourseService;
+import br.com.bigois.jpa.dbconnection.service.LessonService;
 
 import java.io.IOException;
 import java.sql.Connection;
@@ -29,6 +32,9 @@ public class DBConnectionApp {
 
 			// Get all courses from the database
 			listCourses(courseService);
+
+			// Save the JDBC course and its three lessons in a single transaction
+			saveCourseWithLessons(connection, courseService);
 		} catch (SQLException e) {
 			throw new RuntimeException("Error executing SQL", e);
 		} catch (IOException e) {
@@ -53,6 +59,39 @@ public class DBConnectionApp {
 	private static void listCourses(CourseService courseService) throws SQLException, IOException {
 		System.out.println("Get all courses from the database:");
 		courseService.getAllCourses().forEach(System.out::println);
+	}
+
+	private static void saveCourseWithLessons(Connection connection, CourseService courseService) throws SQLException {
+		// Store the current auto-commit mode to restore it later
+		boolean autoCommit = connection.getAutoCommit();
+
+		try {
+			// Start a transaction by disabling auto-commit mode
+			connection.setAutoCommit(false);
+
+			// Create a new course and save it to the database
+			Course jdbcCourse = new Course("Java JDBC");
+			courseService.save(jdbcCourse);
+
+			// Add three lessons to the course and save them to the database
+			Long courseId = jdbcCourse.getId();
+			LessonService lessonService = new LessonService(new LessonDao(connection));
+			lessonService.saveAll(List.of(
+					new Lesson("Connecting to MySQL", 1, courseId),
+					new Lesson("Executing SQL with PreparedStatement", 2, courseId),
+					new Lesson("Managing transactions", 3, courseId)
+			));
+
+			// Commit the transaction if all operations succeed
+			connection.commit();
+
+			// Restore auto-commit mode
+			connection.setAutoCommit(autoCommit);
+		} catch (SQLException e) {
+			// Rollback the transaction if any operation fails
+			connection.rollback();
+			throw new SQLException(e);
+		}
 	}
 
 	private static DBConnectionFactory getDBConnectionFactory() {
