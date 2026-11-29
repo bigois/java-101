@@ -22,10 +22,10 @@ public class DBConnectionApp {
 			CourseService courseService = new CourseService(new CourseDao(connection));
 
 			// Save the sample courses if they don't already exist
-			saveCourses(courseService);
+			List<Course> courses = saveCourses(courseService);
 
-			// Update the title of the sample course
-			updateCourseTitle(courseService);
+			// Update the title of the first course
+			updateCourseTitle(courseService, courses.getFirst().getId());
 
 			// Get all courses from the database
 			listCourses(courseService);
@@ -36,17 +36,18 @@ public class DBConnectionApp {
 		}
 	}
 
-	private static void saveCourses(CourseService courseService) throws SQLException {
+	private static List<Course> saveCourses(CourseService courseService) throws SQLException {
 		List<Course> courses = List.of(
 				new Course("Java 8"),
 				new Course("Java 11"),
 				new Course("Java 17")
 		);
 		courseService.saveAll(courses);
+		return courses;
 	}
 
-	private static void updateCourseTitle(CourseService courseService) throws SQLException {
-		courseService.updateTitleById(8L, "Java 21 with new features");
+	private static void updateCourseTitle(CourseService courseService, Long courseId) throws SQLException {
+		courseService.updateTitleById(courseId, "Java 8 with new features");
 	}
 
 	private static void listCourses(CourseService courseService) throws SQLException, IOException {
