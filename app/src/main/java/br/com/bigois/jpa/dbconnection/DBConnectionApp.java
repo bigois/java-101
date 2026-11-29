@@ -1,5 +1,6 @@
 package br.com.bigois.jpa.dbconnection;
 
+import br.com.bigois.jpa.dbconnection.bootstrap.DatabaseInitializer;
 import br.com.bigois.jpa.dbconnection.dao.CourseDao;
 import br.com.bigois.jpa.dbconnection.dao.LessonDao;
 import br.com.bigois.jpa.dbconnection.domain.Course;
@@ -21,6 +22,8 @@ public class DBConnectionApp {
 		DBConnectionFactory dbConnector = getDBConnectionFactory();
 
 		try (Connection connection = dbConnector.getConnection()) {
+			DatabaseInitializer.initializeDatabase(connection);
+
 			// Create a CourseService instance with the CourseDao
 			CourseService courseService = new CourseService(new CourseDao(connection));
 
