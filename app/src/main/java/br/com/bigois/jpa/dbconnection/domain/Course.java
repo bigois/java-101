@@ -9,7 +9,8 @@ import lombok.*;
 @AllArgsConstructor
 @RequiredArgsConstructor
 public class Course {
+	private Long id;
+
 	@NonNull
 	private final String title;
-	private Long id;
 }

@@ -1,12 +1,16 @@
 package br.com.bigois.jpa.dbconnection.dao;
 
+import br.com.bigois.io.FileReaderService;
 import br.com.bigois.jpa.dbconnection.domain.Course;
 import lombok.RequiredArgsConstructor;
 
+import java.io.IOException;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 @RequiredArgsConstructor
@@ -46,5 +50,22 @@ public class CourseDao {
 				}
 			}
 		}
+	}
+
+	public List<Course> getAllCourses() throws SQLException, IOException {
+		List<Course> courses = new ArrayList<>();
+		String sql = FileReaderService.readWithInputStream("sql/get-all-courses.sql");
+
+		try (PreparedStatement statement = connection.prepareStatement(sql);
+			 ResultSet resultSet = statement.executeQuery()) {
+			while (resultSet.next()) {
+				courses.add(new Course(
+						resultSet.getLong("id"),
+						resultSet.getString("title")
+				));
+			}
+		}
+
+		return courses;
 	}
 }

@@ -5,6 +5,7 @@ import br.com.bigois.jpa.dbconnection.domain.Course;
 import br.com.bigois.jpa.dbconnection.factory.DBConnectionFactory;
 import br.com.bigois.jpa.dbconnection.service.CourseService;
 
+import java.io.IOException;
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.List;
@@ -22,8 +23,13 @@ public class DBConnectionApp {
 			CourseDao courseDao = new CourseDao(connection);
 			CourseService courseService = new CourseService(courseDao);
 			courseService.saveAll(courses);
+
+			System.out.println("Get all courses from the database:");
+			courseService.getAllCourses().forEach(System.out::println);
 		} catch (SQLException e) {
-			throw new RuntimeException(e);
+			throw new RuntimeException("Error executing SQL", e);
+		} catch (IOException e) {
+			throw new RuntimeException("Error reading file", e);
 		}
 	}
 

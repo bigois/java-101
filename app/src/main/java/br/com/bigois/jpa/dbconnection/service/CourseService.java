@@ -4,6 +4,7 @@ import br.com.bigois.jpa.dbconnection.dao.CourseDao;
 import br.com.bigois.jpa.dbconnection.domain.Course;
 import lombok.RequiredArgsConstructor;
 
+import java.io.IOException;
 import java.sql.SQLException;
 import java.util.List;
 import java.util.Optional;
@@ -27,5 +28,9 @@ public class CourseService {
 		for (Course course : courses) {
 			save(course);
 		}
+	}
+
+	public List<Course> getAllCourses() throws SQLException, IOException {
+		return courseDao.getAllCourses();
 	}
 }
