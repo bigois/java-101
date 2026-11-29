@@ -1,5 +1,7 @@
 package br.com.bigois.jpa.dbconnection.factory;
 
+import com.zaxxer.hikari.HikariConfig;
+import com.zaxxer.hikari.HikariDataSource;
 import lombok.RequiredArgsConstructor;
 
 import java.sql.Connection;
@@ -26,6 +28,22 @@ public class DBConnectionFactory {
 
 	private Connection createConnection() throws SQLException {
 		String url = "jdbc:mysql://" + host + ":" + port + "/" + database;
+		return createHikariConnection(url);
+	}
+
+	private Connection createDriverManagerConnection(String url) throws SQLException {
 		return DriverManager.getConnection(url, user, password);
+	}
+
+	private Connection createHikariConnection(String url) throws SQLException {
+		int MAX_CONNECTIONS = 10;
+
+		HikariConfig config = new HikariConfig();
+		config.setJdbcUrl(url);
+		config.setUsername(user);
+		config.setPassword(password);
+		config.setMaximumPoolSize(MAX_CONNECTIONS);
+
+		return new HikariDataSource(config).getConnection();
 	}
 }

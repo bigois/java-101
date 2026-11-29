@@ -83,6 +83,9 @@ dependencies {
     // MySQL Connector Java for connecting to MySQL databases
     implementation libs.mysql.connector.java
 
+    // HikariCP for database connection pooling
+    implementation libs.hikari.cp
+
     // Eclipse Collections helpers for BigDecimal stream statistics
     implementation libs.eclipse.collections
 
