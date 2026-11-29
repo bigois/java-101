@@ -16,23 +16,42 @@ public class DBConnectionApp {
 
 	public static void main(String[] args) {
 		DBConnectionFactory dbConnector = getDBConnectionFactory();
-		List<Course> courses = getCourses();
 
-		// Uses try-with-resources to automatically close the connection
 		try (Connection connection = dbConnector.getConnection()) {
-			CourseDao courseDao = new CourseDao(connection);
-			CourseService courseService = new CourseService(courseDao);
-			courseService.saveAll(courses);
+			// Create a CourseService instance with the CourseDao
+			CourseService courseService = new CourseService(new CourseDao(connection));
 
-			courseService.updateTitleById(8L, "Java 21 with new features");
+			// Save the sample courses if they don't already exist
+			saveCourses(courseService);
 
-			System.out.println("Get all courses from the database:");
-			courseService.getAllCourses().forEach(System.out::println);
+			// Update the title of the sample course
+			updateCourseTitle(courseService);
+
+			// Get all courses from the database
+			listCourses(courseService);
 		} catch (SQLException e) {
 			throw new RuntimeException("Error executing SQL", e);
 		} catch (IOException e) {
 			throw new RuntimeException("Error reading file", e);
 		}
+	}
+
+	private static void saveCourses(CourseService courseService) throws SQLException {
+		List<Course> courses = List.of(
+				new Course("Java 8"),
+				new Course("Java 11"),
+				new Course("Java 17")
+		);
+		courseService.saveAll(courses);
+	}
+
+	private static void updateCourseTitle(CourseService courseService) throws SQLException {
+		courseService.updateTitleById(8L, "Java 21 with new features");
+	}
+
+	private static void listCourses(CourseService courseService) throws SQLException, IOException {
+		System.out.println("Get all courses from the database:");
+		courseService.getAllCourses().forEach(System.out::println);
 	}
 
 	private static DBConnectionFactory getDBConnectionFactory() {
@@ -44,13 +63,5 @@ public class DBConnectionApp {
 
 		// Create a ConnectionFactory instance with the database connection parameters
 		return new DBConnectionFactory(host, port, database, user, password);
-	}
-
-	private static List<Course> getCourses() {
-		return List.of(
-				new Course("Java 8"),
-				new Course("Java 11"),
-				new Course("Java 17")
-		);
 	}
 }
