@@ -52,16 +52,18 @@ public class DBConnectionApp {
 				new Course("Java 17")
 		);
 		courseService.saveAll(courses);
+		System.out.println("> Sample courses saved successfully\n");
 		return courses;
 	}
 
 	private static void updateCourseTitle(CourseService courseService, Long courseId) throws SQLException {
 		courseService.updateTitleById(courseId, "Java 8 with new features");
+		System.out.println("> Updated course\n");
 	}
 
 	private static void listCourses(CourseService courseService) throws SQLException, IOException {
-		System.out.println("Get all courses from the database:");
 		courseService.getAllCourses().forEach(System.out::println);
+		System.out.println("> All courses currently in the database\n");
 	}
 
 	private static void saveCourseWithLessons(Connection connection, CourseService courseService) throws SQLException {
@@ -90,6 +92,7 @@ public class DBConnectionApp {
 
 			// Restore auto-commit mode
 			connection.setAutoCommit(autoCommit);
+			System.out.println("> Created a new course with three lessons in protected transaction");
 		} catch (SQLException e) {
 			// Rollback the transaction if any operation fails
 			connection.rollback();

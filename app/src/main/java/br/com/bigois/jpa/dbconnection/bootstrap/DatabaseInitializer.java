@@ -20,8 +20,10 @@ public final class DatabaseInitializer {
 				FileReaderService.readWithInputStream("sql/dbconnection/create-lessons.sql")
 		);
 
+		System.out.println("> Initializing database with the following SQL statements:");
 		try (Statement statement = connection.createStatement()) {
 			for (String sql : statements) {
+				System.out.println(sql);
 				statement.executeUpdate(sql);
 			}
 		}
