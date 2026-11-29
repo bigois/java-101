@@ -33,4 +33,9 @@ public class CourseService {
 	public List<Course> getAllCourses() throws SQLException, IOException {
 		return courseDao.getAllCourses();
 	}
+
+	public void updateTitleById(Long id, String newTitle) throws SQLException {
+		courseDao.updateTitleById(id, newTitle);
+		System.out.println("Updated course title for ID " + id + " to: " + newTitle);
+	}
 }

@@ -68,4 +68,14 @@ public class CourseDao {
 
 		return courses;
 	}
+
+	public void updateTitleById(Long id, String newTitle) throws SQLException {
+		String sql = "UPDATE courses SET title = ? WHERE id = ?";
+
+		try (PreparedStatement statement = connection.prepareStatement(sql)) {
+			statement.setString(1, newTitle);
+			statement.setLong(2, id);
+			statement.executeUpdate();
+		}
+	}
 }

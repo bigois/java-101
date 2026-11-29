@@ -24,6 +24,8 @@ public class DBConnectionApp {
 			CourseService courseService = new CourseService(courseDao);
 			courseService.saveAll(courses);
 
+			courseService.updateTitleById(8L, "Java 21 with new features");
+
 			System.out.println("Get all courses from the database:");
 			courseService.getAllCourses().forEach(System.out::println);
 		} catch (SQLException e) {
