@@ -77,8 +77,8 @@ dependencies {
     // Mockito for mocking in tests
     testImplementation libs.mockito.core
 
-    // H2 in-memory database for testing with @DataJpaTest
-    testRuntimeOnly libs.h2
+    // H2 in-memory database for the Hibernate example and @DataJpaTest
+    runtimeOnly libs.h2
 
     // MySQL Connector Java for connecting to MySQL databases
     implementation libs.mysql.connector.java
