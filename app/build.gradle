@@ -96,6 +96,8 @@ dependencies {
     implementation libs.spring.boot.starter.data.jpa
     testImplementation libs.spring.boot.starter.data.jpa.test
 
+    implementation libs.hibernate.core
+
     // Database drivers
     runtimeOnly libs.postgresql
     runtimeOnly libs.sqlserver.jdbc
