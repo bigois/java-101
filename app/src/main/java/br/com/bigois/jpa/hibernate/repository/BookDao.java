@@ -4,11 +4,34 @@ import br.com.bigois.jpa.hibernate.domain.Book;
 import jakarta.persistence.EntityManager;
 import lombok.AllArgsConstructor;
 
+import java.util.List;
+
 @AllArgsConstructor
 public class BookDao {
 	private EntityManager entityManager;
 
+	public List<Book> findAll() {
+		return entityManager
+				.createQuery("SELECT b FROM Book b", Book.class)
+				.getResultList();
+	}
+
+	public Book findById(Long id) {
+		return entityManager.find(Book.class, id);
+	}
+
 	public void save(Book entity) {
 		entityManager.persist(entity);
+	}
+
+	// Return the managed instance so callers can keep modifying it
+	public Book update(Book entity) {
+		return entityManager.merge(entity);
+	}
+
+	// Delete the entity after ensuring it is managed
+	public void delete(Book entity) {
+		entity = update(entity);
+		entityManager.remove(entity);
 	}
 }
