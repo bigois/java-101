@@ -29,6 +29,7 @@ public class BookChapter {
 	@Column(nullable = false)
 	private String title;
 
+	// optional = false means the foreign key cannot be null, so the chapter must always belong to a book
 	@NonNull
 	@ManyToOne(fetch = FetchType.LAZY, optional = false)
 	@JoinColumn(name = "book_id", nullable = false)
