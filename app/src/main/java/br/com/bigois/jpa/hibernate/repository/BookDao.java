@@ -5,6 +5,7 @@ import jakarta.persistence.EntityManager;
 import lombok.AllArgsConstructor;
 
 import java.util.List;
+import java.util.Optional;
 
 @AllArgsConstructor
 public class BookDao {
@@ -16,8 +17,8 @@ public class BookDao {
 				.getResultList();
 	}
 
-	public Book findById(Long id) {
-		return entityManager.find(Book.class, id);
+	public Optional<Book> findById(Long id) {
+		return Optional.ofNullable(entityManager.find(Book.class, id));
 	}
 
 	public void save(Book entity) {
