@@ -1,6 +1,7 @@
 package br.com.bigois.jpa.hibernate.repository;
 
 import br.com.bigois.jpa.hibernate.domain.Book;
+import br.com.bigois.jpa.hibernate.domain.LiteraryGenre;
 import jakarta.persistence.EntityManager;
 import lombok.AllArgsConstructor;
 
@@ -9,7 +10,7 @@ import java.util.Optional;
 
 @AllArgsConstructor
 public class BookDao {
-	private EntityManager entityManager;
+	private final EntityManager entityManager;
 
 	public List<Book> findAll() {
 		return entityManager
@@ -19,6 +20,13 @@ public class BookDao {
 
 	public Optional<Book> findById(Long id) {
 		return Optional.ofNullable(entityManager.find(Book.class, id));
+	}
+
+	public List<Book> findByLiteraryGenre(LiteraryGenre genre) {
+		return entityManager
+				.createQuery("SELECT b FROM Book b WHERE b.genre = :genre", Book.class)
+				.setParameter("genre", genre)
+				.getResultList();
 	}
 
 	public void save(Book entity) {
