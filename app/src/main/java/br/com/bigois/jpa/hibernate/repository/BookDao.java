@@ -29,6 +29,13 @@ public class BookDao {
 				.getResultList();
 	}
 
+	public String findTitleById(Long id) {
+		return entityManager
+				.createQuery("SELECT b.title FROM Book b WHERE b.id = :id", String.class)
+				.setParameter("id", id)
+				.getSingleResult();
+	}
+
 	public void save(Book entity) {
 		entityManager.persist(entity);
 	}
