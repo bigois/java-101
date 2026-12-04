@@ -11,45 +11,75 @@ import jakarta.persistence.EntityTransaction;
 
 public class HibernateApp {
 	public static void main(String[] args) {
-		// Create TRANSIENT Book entities
-		Book book1 = new Book("1984", "George Orwell", LiteraryGenre.SCIENCE_FICTION);
-		Book book2 = new Book("Pride and Prejudice", "Jane Austen", LiteraryGenre.ROMANCE);
+		demonstrateManagedEntity();
+		demonstrateFlush();
+		demonstrateDetachedEntity();
+	}
 
-		// Create an EntityManager with try-with-resources to ensure it is closed after use
+	private static void demonstrateManagedEntity() {
+		System.out.println("\n--- Managed entity ---");
+		Book book = new Book("1984", "George Orwell", LiteraryGenre.SCIENCE_FICTION);
+
 		try (EntityManager entityManager = JpaUtil.getEntityManager()) {
-			// Create DAOs for Book and BookChapter using the EntityManager
-			BookDao bookDao = new BookDao(entityManager);
-			BookChapterDao bookChapterDao = new BookChapterDao(entityManager);
-
-			// Persist before beginning the transaction so Hibernate can defer the IDENTITY insert
-			bookDao.save(book1);
-
-			// Begin a transaction to persist the entities and manage their state
 			EntityTransaction transaction = entityManager.getTransaction();
 			transaction.begin();
 
-			// Flush executes the INSERT and retrieves the ID while the transaction remains open
-			System.out.println("Book ID before flush: " + book1.getId());
+			BookDao bookDao = new BookDao(entityManager);
+			bookDao.save(book);
+			System.out.println("Book is managed after persist: " + entityManager.contains(book));
+
+			// Hibernate uses the managed Book to populate the chapter's book_id
+			BookChapterDao bookChapterDao = new BookChapterDao(entityManager);
+			bookChapterDao.save(new BookChapter("Chapter 1", book));
+
+			// Dirty checking writes this change when the transaction commits
+			book.setGenre(LiteraryGenre.HORROR);
+			transaction.commit();
+		}
+	}
+
+	private static void demonstrateFlush() {
+		System.out.println("\n--- Explicit flush ---");
+		Book book = new Book("Pride and Prejudice", "Jane Austen", LiteraryGenre.ROMANCE);
+
+		try (EntityManager entityManager = JpaUtil.getEntityManager()) {
+			BookDao bookDao = new BookDao(entityManager);
+
+			// Persist before beginning the transaction so Hibernate can defer the IDENTITY insert
+			bookDao.save(book);
+			EntityTransaction transaction = entityManager.getTransaction();
+			transaction.begin();
+
+			System.out.println("Book ID before flush: " + book.getId());
 			entityManager.flush();
-			Long bookId = book1.getId();
-			System.out.println("Book ID after flush: " + bookId);
+			System.out.println("Book ID after flush: " + book.getId());
 
-			// Reload by ID to verify the row is visible in the same transaction.
-			entityManager.detach(book1);
-			book1 = entityManager.find(Book.class, bookId);
+			// The INSERT has run and the transaction is still open until commit
+			transaction.commit();
+		}
+	}
 
-			// Hibernate uses the Book association to populate the chapter's book_id foreign key
-			bookChapterDao.save(new BookChapter("Chapter 1", book1));
-			bookDao.save(book2);
+	private static void demonstrateDetachedEntity() {
+		System.out.println("\n--- Detached entity ---");
+		Book book = new Book("Frankenstein", "Mary Shelley", LiteraryGenre.HORROR);
 
-			// Modify a MANAGED entity within the transaction
-			book1.setGenre(LiteraryGenre.HORROR);
+		try (EntityManager entityManager = JpaUtil.getEntityManager()) {
+			EntityTransaction transaction = entityManager.getTransaction();
+			transaction.begin();
 
-			// Commit the transaction to save the changes to the database
+			BookDao bookDao = new BookDao(entityManager);
+			bookDao.save(book);
 			transaction.commit();
 		}
 
-		// Modify an DETACHED entity after the EntityManager has been closed
-		book1.setGenre(LiteraryGenre.HORROR);
+		// Closing the EntityManager detaches the Book
+		book.setGenre(LiteraryGenre.SCIENCE_FICTION);
+		System.out.println("Detached book genre in memory: " + book.getGenre());
+
+		try (EntityManager entityManager = JpaUtil.getEntityManager()) {
+			BookDao bookDao = new BookDao(entityManager);
+			Book storedBook = bookDao.findById(book.getId()).orElseThrow();
+			System.out.println("Book genre in database: " + storedBook.getGenre());
+		}
 	}
 }
