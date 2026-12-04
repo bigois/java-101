@@ -1,7 +1,9 @@
 package br.com.bigois.jpa.hibernate;
 
 import br.com.bigois.jpa.hibernate.domain.Book;
+import br.com.bigois.jpa.hibernate.domain.BookChapter;
 import br.com.bigois.jpa.hibernate.domain.LiteraryGenre;
+import br.com.bigois.jpa.hibernate.repository.BookChapterDao;
 import br.com.bigois.jpa.hibernate.repository.BookDao;
 import br.com.bigois.jpa.hibernate.util.JpaUtil;
 import jakarta.persistence.EntityManager;
@@ -15,15 +17,29 @@ public class HibernateApp {
 
 		// Create an EntityManager with try-with-resources to ensure it is closed after use
 		try (EntityManager entityManager = JpaUtil.getEntityManager()) {
-			// Begin a transaction
+			// Create DAOs for Book and BookChapter using the EntityManager
+			BookDao bookDao = new BookDao(entityManager);
+			BookChapterDao bookChapterDao = new BookChapterDao(entityManager);
+
+			// Persist before beginning the transaction so Hibernate can defer the IDENTITY insert
+			bookDao.save(book1);
+
+			// Begin a transaction to persist the entities and manage their state
 			EntityTransaction transaction = entityManager.getTransaction();
 			transaction.begin();
 
-			// Create a BookDao instance with the EntityManager
-			BookDao bookDao = new BookDao(entityManager);
+			// Flush executes the INSERT and retrieves the ID while the transaction remains open
+			System.out.println("Book ID before flush: " + book1.getId());
+			entityManager.flush();
+			Long bookId = book1.getId();
+			System.out.println("Book ID after flush: " + bookId);
 
-			// Persist entities and turn them into MANAGED state using BookDao
-			bookDao.save(book1);
+			// Reload by ID to verify the row is visible in the same transaction.
+			entityManager.detach(book1);
+			book1 = entityManager.find(Book.class, bookId);
+
+			// Hibernate uses the Book association to populate the chapter's book_id foreign key
+			bookChapterDao.save(new BookChapter("Chapter 1", book1));
 			bookDao.save(book2);
 
 			// Modify a MANAGED entity within the transaction
