@@ -22,7 +22,7 @@ public class Ingredient {
 	@Column(nullable = false)
 	private String name;
 
-	@ManyToOne
+	@ManyToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name = "dish_id", nullable = false)
 	private Dish dish;
 }

@@ -17,7 +17,7 @@ public class Candidate {
 	private String name;
 
 	@Getter(AccessLevel.PRIVATE)
-	@ManyToOne
+	@ManyToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name = "party_id")
 	private PoliticalParty party;
 

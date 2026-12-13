@@ -36,7 +36,7 @@ public class Dish {
 	private Integer preparationTime;
 
 	@Getter(AccessLevel.PRIVATE)
-	@ManyToOne
+	@ManyToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name = "menu_id", nullable = false)
 	private Menu menu;
 
