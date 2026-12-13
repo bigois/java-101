@@ -1,4 +1,4 @@
-package br.com.bigois.jpa.hibernate.orders.domain;
+package br.com.bigois.jpa.hibernate.domain.orders.model;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotEmpty;

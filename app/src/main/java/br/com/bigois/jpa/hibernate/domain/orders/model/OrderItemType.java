@@ -1,4 +1,4 @@
-package br.com.bigois.jpa.hibernate.orders.domain;
+package br.com.bigois.jpa.hibernate.domain.orders.model;
 
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;

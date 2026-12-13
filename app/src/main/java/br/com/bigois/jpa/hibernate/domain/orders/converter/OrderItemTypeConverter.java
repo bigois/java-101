@@ -1,6 +1,6 @@
-package br.com.bigois.jpa.hibernate.orders.converter;
+package br.com.bigois.jpa.hibernate.domain.orders.converter;
 
-import br.com.bigois.jpa.hibernate.orders.domain.OrderItemType;
+import br.com.bigois.jpa.hibernate.domain.orders.model.OrderItemType;
 import jakarta.persistence.AttributeConverter;
 import jakarta.persistence.Converter;
 

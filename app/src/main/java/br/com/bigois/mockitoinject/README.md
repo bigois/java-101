@@ -36,4 +36,3 @@ flowchart LR
     Validation -->|Valid| Service["DeviceService"] --> Repository["DeviceRepository"]
     Validation -->|Invalid| BadRequest["HTTP 400"]
 ```
-

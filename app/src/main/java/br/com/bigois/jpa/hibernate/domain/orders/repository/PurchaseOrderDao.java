@@ -1,6 +1,6 @@
-package br.com.bigois.jpa.hibernate.orders.repository;
+package br.com.bigois.jpa.hibernate.domain.orders.repository;
 
-import br.com.bigois.jpa.hibernate.orders.domain.PurchaseOrder;
+import br.com.bigois.jpa.hibernate.domain.orders.model.PurchaseOrder;
 import jakarta.persistence.EntityManager;
 import lombok.AllArgsConstructor;
 

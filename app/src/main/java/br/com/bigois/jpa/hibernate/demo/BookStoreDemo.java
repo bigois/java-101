@@ -1,10 +1,10 @@
 package br.com.bigois.jpa.hibernate.demo;
 
-import br.com.bigois.jpa.hibernate.bookstore.domain.Book;
-import br.com.bigois.jpa.hibernate.bookstore.domain.BookChapter;
-import br.com.bigois.jpa.hibernate.bookstore.domain.LiteraryGenre;
-import br.com.bigois.jpa.hibernate.bookstore.repository.BookChapterDao;
-import br.com.bigois.jpa.hibernate.bookstore.repository.BookDao;
+import br.com.bigois.jpa.hibernate.domain.bookstore.model.Book;
+import br.com.bigois.jpa.hibernate.domain.bookstore.model.BookChapter;
+import br.com.bigois.jpa.hibernate.domain.bookstore.model.LiteraryGenre;
+import br.com.bigois.jpa.hibernate.domain.bookstore.repository.BookChapterDao;
+import br.com.bigois.jpa.hibernate.domain.bookstore.repository.BookDao;
 import br.com.bigois.jpa.hibernate.util.JpaUtil;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityTransaction;

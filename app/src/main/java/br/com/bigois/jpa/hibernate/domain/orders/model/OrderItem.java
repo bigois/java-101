@@ -1,6 +1,6 @@
-package br.com.bigois.jpa.hibernate.orders.domain;
+package br.com.bigois.jpa.hibernate.domain.orders.model;
 
-import br.com.bigois.jpa.hibernate.orders.converter.OrderItemTypeConverter;
+import br.com.bigois.jpa.hibernate.domain.orders.converter.OrderItemTypeConverter;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.PositiveOrZero;
 import jakarta.validation.constraints.Size;

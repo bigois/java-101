@@ -1,12 +1,12 @@
 package br.com.bigois.jpa.hibernate.demo;
 
-import br.com.bigois.jpa.hibernate.orders.domain.OrderItem;
-import br.com.bigois.jpa.hibernate.orders.domain.OrderItemType;
-import br.com.bigois.jpa.hibernate.orders.domain.PurchaseOrder;
-import br.com.bigois.jpa.hibernate.orders.domain.Supplier;
-import br.com.bigois.jpa.hibernate.orders.repository.OrderItemDao;
-import br.com.bigois.jpa.hibernate.orders.repository.PurchaseOrderDao;
-import br.com.bigois.jpa.hibernate.orders.repository.SupplierDao;
+import br.com.bigois.jpa.hibernate.domain.orders.model.OrderItem;
+import br.com.bigois.jpa.hibernate.domain.orders.model.OrderItemType;
+import br.com.bigois.jpa.hibernate.domain.orders.model.PurchaseOrder;
+import br.com.bigois.jpa.hibernate.domain.orders.model.Supplier;
+import br.com.bigois.jpa.hibernate.domain.orders.repository.OrderItemDao;
+import br.com.bigois.jpa.hibernate.domain.orders.repository.PurchaseOrderDao;
+import br.com.bigois.jpa.hibernate.domain.orders.repository.SupplierDao;
 import br.com.bigois.jpa.hibernate.util.JpaUtil;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityTransaction;

@@ -6,7 +6,7 @@ Queries a nested menu with streams, lambdas, method references, and BigDecimal s
 
 1. **Application Entry Point (`StreamsApp`):** loads `menu.json`, maps it to `Menu`, and prints each operation's result.
 2. **Collection Operations (`StreamService`):** gathers items, filters data, extracts tags, ranks prices, and totals preparation times.
-3. **Input Model (`Menu`, `Category`, `Item`):** provides the nested collections used by the examples.
+3. **Input Model (`Menu`, `Category`, `OrderItem`):** provides the nested collections used by the examples.
 4. **Price Collector (`Collectors2`, `BigDecimalSummaryStatistics`):** calculates count, sum, minimum, maximum, and average prices using Eclipse Collections.
 
 ## Learning Notes
