@@ -9,6 +9,8 @@
         <class>br.com.bigois.jpa.hibernate.bookstore.domain.BookChapter</class>
         <class>br.com.bigois.jpa.hibernate.orders.domain.Supplier</class>
         <class>br.com.bigois.jpa.hibernate.orders.domain.OrderItem</class>
+        <class>br.com.bigois.jpa.hibernate.orders.domain.PurchaseOrder</class>
+        <class>br.com.bigois.jpa.hibernate.orders.domain.PurchaseOrderItem</class>
         <properties>
             <property name="jakarta.persistence.jdbc.driver" value="org.h2.Driver"/>
             <property name="jakarta.persistence.jdbc.url" value="jdbc:h2:mem:hibernate_example"/>
