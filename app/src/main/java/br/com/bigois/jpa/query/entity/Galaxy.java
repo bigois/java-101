@@ -1,21 +1,23 @@
 package br.com.bigois.jpa.query.entity;
 
 import jakarta.persistence.*;
+import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
 import java.util.List;
 
-@Getter
-@NoArgsConstructor
-@AllArgsConstructor
+@Getter(AccessLevel.PRIVATE)
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
+@AllArgsConstructor(access = AccessLevel.PRIVATE)
 @Entity
 @Table(name = "galaxies")
-public class Galaxy {
+class Galaxy {
 	@Id
 	private Long id;
 
+	@Getter(AccessLevel.PACKAGE)
 	@Column(name = "name")
 	private String name;
 

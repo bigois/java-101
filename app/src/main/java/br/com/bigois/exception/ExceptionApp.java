@@ -5,7 +5,10 @@ import br.com.bigois.interfaces.defaultmethod.PersonalAccount;
 
 import java.math.BigDecimal;
 
-public class ExceptionApp {
+class ExceptionApp {
+	private ExceptionApp() {
+	}
+
 	public static void main(String[] args) {
 		BankAccount account = new PersonalAccount(1L);
 		Long userId = 2L;

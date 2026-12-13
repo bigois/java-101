@@ -11,7 +11,7 @@ public class Director extends AbstractReimbursementHandler {
 	private static final BigDecimal APPROVAL_LIMIT = new BigDecimal("20000");
 
 	// There no Lombok annotation to generate a constructor with superclass parameters, so we need to create it manually
-	public Director(ReimbursementHandler next) {
+	private Director(ReimbursementHandler next) {
 		super(next);
 	}
 

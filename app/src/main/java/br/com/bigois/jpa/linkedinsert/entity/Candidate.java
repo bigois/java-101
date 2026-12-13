@@ -1,12 +1,14 @@
 package br.com.bigois.jpa.linkedinsert.entity;
 
 import jakarta.persistence.*;
+import lombok.AccessLevel;
 import lombok.Getter;
 
 @Getter
 @Entity
 @Table(name = "candidates")
 public class Candidate {
+	@Getter(AccessLevel.PRIVATE)
 	@Id
 	@GeneratedValue(strategy = GenerationType.AUTO)
 	private Long id;
@@ -14,11 +16,12 @@ public class Candidate {
 	@Column(nullable = false)
 	private String name;
 
+	@Getter(AccessLevel.PRIVATE)
 	@ManyToOne
 	@JoinColumn(name = "party_id")
 	private PoliticalParty party;
 
-	public Candidate() {
+	protected Candidate() {
 	}
 
 	public Candidate(String name, PoliticalParty party) {

@@ -3,6 +3,7 @@ package br.com.bigois.jpa.derivedquery;
 import br.com.bigois.jpa.derivedquery.entity.Employee;
 import br.com.bigois.jpa.derivedquery.entity.Gender;
 import br.com.bigois.jpa.derivedquery.repository.EmployeeRepository;
+import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import org.jspecify.annotations.NonNull;
 import org.springframework.boot.ApplicationArguments;
@@ -12,9 +13,9 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 import java.util.List;
 
-@AllArgsConstructor
+@AllArgsConstructor(access = AccessLevel.PACKAGE)
 @SpringBootApplication
-public class DerivedQueryApp implements ApplicationRunner {
+class DerivedQueryApp implements ApplicationRunner {
 	private EmployeeRepository employeeRepository;
 
 	public static void main(String[] args) {

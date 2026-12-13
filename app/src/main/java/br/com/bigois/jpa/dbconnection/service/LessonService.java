@@ -12,7 +12,7 @@ import java.util.Optional;
 public class LessonService {
 	private final LessonDao lessonDao;
 
-	public void save(Lesson lesson) throws SQLException {
+	private void save(Lesson lesson) throws SQLException {
 		Optional<Long> lessonId = lessonDao.getLessonIdByCourseIdAndTitle(lesson.getCourseId(), lesson.getTitle());
 		if (lessonId.isPresent()) {
 			lesson.setId(lessonId.get());

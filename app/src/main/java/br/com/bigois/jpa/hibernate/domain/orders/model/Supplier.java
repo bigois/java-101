@@ -2,14 +2,15 @@ package br.com.bigois.jpa.hibernate.domain.orders.model;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Size;
+import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 
-@NoArgsConstructor
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 @RequiredArgsConstructor
-@Getter
+@Getter(AccessLevel.PRIVATE)
 @Entity
 @Table(name = "suppliers")
 public class Supplier {

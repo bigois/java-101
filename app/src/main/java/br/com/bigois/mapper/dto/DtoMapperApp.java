@@ -5,7 +5,10 @@ import br.com.bigois.mapper.EntityMapper;
 
 import java.io.IOException;
 
-public class DtoMapperApp {
+class DtoMapperApp {
+	private DtoMapperApp() {
+	}
+
 	public static void main(String[] args) {
 		EntityMapper mapper = new EntityMapper();
 

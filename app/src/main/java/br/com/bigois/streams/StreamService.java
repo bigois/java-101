@@ -10,10 +10,10 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
-public class StreamService {
+class StreamService {
 	private final Menu menu;
 
-	public StreamService(Menu menu) {
+	StreamService(Menu menu) {
 		this.menu = menu;
 	}
 
@@ -22,7 +22,7 @@ public class StreamService {
 	 * Step 2: iterate over each category
 	 * Step 3: add the items from each category to the same list
 	 */
-	public List<Item> getAllItems() {
+	List<Item> getAllItems() {
 		List<Item> allItems = new ArrayList<>();
 		menu.categories().forEach(category -> {
 			allItems.addAll(category.items());
@@ -37,7 +37,7 @@ public class StreamService {
 	 * Step 3: keep only items with price greater than 40
 	 * Step 4: count how many items matched the filter
 	 */
-	public Long getItemsWithPriceOver40() {
+	Long getItemsWithPriceOver40() {
 		return menu.categories().stream()
 				.flatMap(category -> category.items().stream())
 				.filter(item -> item.price().compareTo(new BigDecimal("40")) > 0)
@@ -52,7 +52,7 @@ public class StreamService {
 	 * Step 5: remove duplicate tags
 	 * Step 6: collect the remaining tags into a list
 	 */
-	public List<String> getTagsToRemove() {
+	List<String> getTagsToRemove() {
 		return menu.categories().stream()
 				.flatMap(category -> category.items().stream())
 				.filter(item -> !item.available())
@@ -68,7 +68,7 @@ public class StreamService {
 	 * Step 4: keep only the first three items
 	 * Step 5: collect the most expensive items into a list
 	 */
-	public List<Item> getTopExpensiveItems() {
+	List<Item> getTopExpensiveItems() {
 		return menu.categories().stream()
 				.flatMap(category -> category.items().stream())
 				.sorted(Comparator.comparing(Item::price).reversed())
@@ -82,7 +82,7 @@ public class StreamService {
 	 * Step 3: map each item to its preparation time
 	 * Step 4: reduce the preparation times to a single value by summing them up
 	 */
-	public Integer getTimeToPrepareAllItems() {
+	Integer getTimeToPrepareAllItems() {
 		return menu.categories().stream()
 				.flatMap(category -> category.items().stream())
 				.map(Item::preparationTimeMinutes)
@@ -94,7 +94,7 @@ public class StreamService {
 	 * Step 2: create a stream from the item list
 	 * Step 3: collect price statistics using each item price
 	 */
-	public BigDecimalSummaryStatistics getPriceStatistics() {
+	BigDecimalSummaryStatistics getPriceStatistics() {
 		List<Item> menuItems = getAllItems();
 		return menuItems.stream().collect(Collectors2.summarizingBigDecimal(Item::price));
 	}

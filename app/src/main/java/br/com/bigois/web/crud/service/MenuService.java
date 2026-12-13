@@ -14,7 +14,7 @@ public class MenuService {
 	private final MenuRepository menuRepository;
 	private final DishRepository dishRepository;
 
-	public MenuService(MenuRepository menuRepository, DishRepository dishRepository) {
+	MenuService(MenuRepository menuRepository, DishRepository dishRepository) {
 		this.menuRepository = menuRepository;
 		this.dishRepository = dishRepository;
 	}

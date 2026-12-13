@@ -3,7 +3,10 @@ package br.com.bigois.openai;
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
 
-public class OpenAiApp {
+class OpenAiApp {
+	private OpenAiApp() {
+	}
+
 	public static void main(String[] args) {
 		// Set the default charset to UTF-8 for the console output
 		System.setOut(new PrintStream(System.out, true, StandardCharsets.UTF_8));

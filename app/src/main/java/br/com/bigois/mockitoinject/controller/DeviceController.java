@@ -12,20 +12,20 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/devices")
-public class DeviceController {
+class DeviceController {
 	private final DeviceService deviceService;
 
-	public DeviceController(DeviceService deviceService) {
+	DeviceController(DeviceService deviceService) {
 		this.deviceService = deviceService;
 	}
 
 	@GetMapping
-	public ResponseEntity<List<DeviceResponse>> getAllDevices() {
+	ResponseEntity<List<DeviceResponse>> getAllDevices() {
 		return ResponseEntity.ok(deviceService.getAllDevices().stream().map(DeviceResponse::new).toList());
 	}
 
 	@GetMapping("/{id}")
-	public ResponseEntity<DeviceResponse> getDeviceById(@PathVariable Long id) {
+	ResponseEntity<DeviceResponse> getDeviceById(@PathVariable Long id) {
 		return deviceService.getDeviceById(id)
 				.map(DeviceResponse::new)
 				.map(ResponseEntity::ok)
@@ -33,7 +33,7 @@ public class DeviceController {
 	}
 
 	@PostMapping
-	public ResponseEntity<DeviceResponse> createDevice(@RequestBody @Valid DeviceRequest request) {
+	ResponseEntity<DeviceResponse> createDevice(@RequestBody @Valid DeviceRequest request) {
 		return ResponseEntity.status(HttpStatus.CREATED).body(deviceService.createDevice(request));
 	}
 }

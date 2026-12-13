@@ -2,7 +2,7 @@ package br.com.bigois.mapper.nested.model;
 
 import java.util.List;
 
-public record Ingredient(
+record Ingredient(
 		Long id,
 		String name,
 		double quantity,

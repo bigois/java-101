@@ -6,15 +6,15 @@ import br.com.bigois.jpa.viewrelation.id.CustomerId;
 import jakarta.persistence.*;
 import lombok.*;
 
-@Getter
-@Setter
-@NoArgsConstructor
-@AllArgsConstructor
+@Getter(AccessLevel.PRIVATE)
+@Setter(AccessLevel.PRIVATE)
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
+@AllArgsConstructor(access = AccessLevel.PRIVATE)
 @ToString
 @Entity
 @Table(name = "SA1990")
 @IdClass(CustomerId.class)
-public class Customer {
+class Customer {
 	@Id
 	@Column(name = "A1_FILIAL")
 	private String branch;

@@ -1,6 +1,9 @@
 package br.com.bigois.optional;
 
-public class OptionalApp {
+class OptionalApp {
+	private OptionalApp() {
+	}
+
 	public static void main(String[] args) {
 		Person person = new Person("Guilherme", "Bigois");
 		System.out.println("First name: " + person.getFirstName());

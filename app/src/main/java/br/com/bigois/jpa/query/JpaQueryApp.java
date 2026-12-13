@@ -11,10 +11,10 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import java.util.List;
 
 @SpringBootApplication
-public class JpaQueryApp implements ApplicationRunner {
+class JpaQueryApp implements ApplicationRunner {
 	private final PlanetRepository planetRepository;
 
-	public JpaQueryApp(PlanetRepository planetRepository) {
+	JpaQueryApp(PlanetRepository planetRepository) {
 		this.planetRepository = planetRepository;
 	}
 

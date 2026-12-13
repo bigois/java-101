@@ -3,7 +3,7 @@ package br.com.bigois.jpa.hibernate.domain.bookstore.model;
 import jakarta.persistence.*;
 import lombok.*;
 
-@Getter
+@Getter(AccessLevel.PRIVATE)
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @RequiredArgsConstructor
 @Entity

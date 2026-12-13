@@ -1,7 +1,10 @@
 package br.com.bigois.switchexpressions;
 
 @SuppressWarnings({"EnhancedSwitchMigration", "DataFlowIssue"})
-public class SwitchExpressionsApp {
+class SwitchExpressionsApp {
+	private SwitchExpressionsApp() {
+	}
+
 	public static void main(String[] args) {
 		// Traditional switch statements have been available since Java 1.0
 		// break stops execution from continuing into the next case

@@ -1,6 +1,9 @@
 package br.com.bigois.comparable;
 
-public class ComparableApp {
+class ComparableApp {
+	private ComparableApp() {
+	}
+
 	public static void main(String[] args) {
 		ListExamples arrayListExamples = new ListExamples();
 

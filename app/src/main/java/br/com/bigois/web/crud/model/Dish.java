@@ -1,6 +1,7 @@
 package br.com.bigois.web.crud.model;
 
 import jakarta.persistence.*;
+import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -9,8 +10,8 @@ import java.math.BigDecimal;
 import java.util.List;
 
 @Getter
-@NoArgsConstructor
-@AllArgsConstructor
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
+@AllArgsConstructor(access = AccessLevel.PRIVATE)
 @Entity
 @Table(name = "dishes")
 public class Dish {
@@ -26,12 +27,15 @@ public class Dish {
 	@Column(nullable = false)
 	private BigDecimal price;
 
+	@Getter(AccessLevel.PRIVATE)
 	@Column(nullable = false)
 	private boolean available;
 
+	@Getter(AccessLevel.PRIVATE)
 	@Column(name = "preparation_time", nullable = false)
 	private Integer preparationTime;
 
+	@Getter(AccessLevel.PRIVATE)
 	@ManyToOne
 	@JoinColumn(name = "menu_id", nullable = false)
 	private Menu menu;

@@ -4,13 +4,13 @@ import br.com.bigois.web.crud.model.Dish;
 
 import java.math.BigDecimal;
 
-public record DishDto(
+record DishDto(
 		Long id,
 		String name,
 		String description,
 		BigDecimal price
 ) {
-	public DishDto(Dish dish) {
+	DishDto(Dish dish) {
 		this(
 				dish.getId(),
 				dish.getName(),

@@ -3,7 +3,10 @@ package br.com.bigois.staticfactory;
 import java.util.*;
 
 @SuppressWarnings({"unused", "Java9CollectionFactory"})
-public class StaticFactoryApp {
+class StaticFactoryApp {
+	private StaticFactoryApp() {
+	}
+
 	public static void main(String[] args) {
 		// AVAILABLE BEFORE JAVA 9: Collections.unmodifiableList() returns an unmodifiable view of the backing list.
 		// Changes made directly to fruits are reflected in unmodifiableFruits.

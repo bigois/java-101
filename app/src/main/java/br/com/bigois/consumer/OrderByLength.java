@@ -2,7 +2,7 @@ package br.com.bigois.consumer;
 
 import java.util.Comparator;
 
-public class OrderByLength implements Comparator<String> {
+class OrderByLength implements Comparator<String> {
 	@Override
 	public int compare(String s1, String s2) {
 		// noinspection UseCompareMethod

@@ -9,7 +9,10 @@ import java.io.IOException;
 import java.nio.file.Path;
 import java.util.List;
 
-public class AutoCloseableApp {
+class AutoCloseableApp {
+	private AutoCloseableApp() {
+	}
+
 	public static void main(String[] args) throws IOException {
 		// Get report data and settings
 		ReportData reportData = new ReportData();

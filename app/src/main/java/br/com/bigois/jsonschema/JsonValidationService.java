@@ -8,10 +8,10 @@ import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 
-public class JsonValidationService {
+class JsonValidationService {
 	private final Schema schema;
 
-	public JsonValidationService(String schemaFileName) {
+	JsonValidationService(String schemaFileName) {
 		try (InputStream schemaInputStream = openResource(schemaFileName)) {
 			SchemaRegistry registry = SchemaRegistry.withDefaultDialect(SpecificationVersion.DRAFT_2020_12);
 			this.schema = registry.getSchema(schemaInputStream, InputFormat.JSON);
@@ -20,7 +20,7 @@ public class JsonValidationService {
 		}
 	}
 
-	public List<Error> validate(String jsonFileName) {
+	List<Error> validate(String jsonFileName) {
 		String jsonContent = readTextFromResources(jsonFileName);
 		return schema.validate(jsonContent, InputFormat.JSON);
 	}

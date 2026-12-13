@@ -6,11 +6,11 @@ import java.time.LocalDate;
 
 // Value Object (VO) is a design pattern used to represent a simple
 // object that contains data but has no identity or behavior
-@Getter
-@Setter
+@Getter(AccessLevel.PRIVATE)
+@Setter(AccessLevel.PRIVATE)
 @ToString
 @AllArgsConstructor
-@NoArgsConstructor
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
 public class PurchaseReportVO {
 	private String productName;
 	private Long totalQuantity;

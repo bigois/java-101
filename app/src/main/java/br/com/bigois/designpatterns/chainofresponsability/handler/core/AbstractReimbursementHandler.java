@@ -1,6 +1,7 @@
 package br.com.bigois.designpatterns.chainofresponsability.handler.core;
 
 import br.com.bigois.designpatterns.chainofresponsability.domain.Reimbursement;
+import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.NoArgsConstructor;
 import lombok.NonNull;
@@ -9,8 +10,8 @@ import java.text.NumberFormat;
 import java.util.Locale;
 
 // force = true is used to initialize final fields with default values
-@NoArgsConstructor(force = true)
-@AllArgsConstructor
+@NoArgsConstructor(force = true, access = AccessLevel.PROTECTED)
+@AllArgsConstructor(access = AccessLevel.PROTECTED)
 public abstract class AbstractReimbursementHandler implements ReimbursementHandler {
 	private final ReimbursementHandler next;
 	private final NumberFormat currencyFormat = NumberFormat.getCurrencyInstance(Locale.US);

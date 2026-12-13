@@ -2,7 +2,10 @@ package br.com.bigois.interfaces.functional;
 
 import java.time.LocalDate;
 
-public class FunctionalApp {
+class FunctionalApp {
+	private FunctionalApp() {
+	}
+
 	public static void main(String[] args) {
 		User user1 = new User("guilherme.bigois@organacode.com.br", LocalDate.of(1996, 2, 4));
 		User user2 = new User("bernardo.bigois@gmail.com", LocalDate.of(2015, 8, 21));

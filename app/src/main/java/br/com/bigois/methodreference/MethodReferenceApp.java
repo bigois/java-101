@@ -4,7 +4,10 @@ import br.com.bigois.optional.Person;
 
 import java.util.List;
 
-public class MethodReferenceApp {
+class MethodReferenceApp {
+	private MethodReferenceApp() {
+	}
+
 	public static void main(String[] args) {
 		List<String> familyMembers = List.of("Guilherme", "Danna", "Bernardo", "Henrique");
 		familyMembers.forEach(System.out::println);

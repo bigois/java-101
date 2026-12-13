@@ -3,7 +3,10 @@ package br.com.bigois.typeinference;
 import java.util.HashMap;
 
 @SuppressWarnings({"unused", "MismatchedQueryAndUpdateOfCollection", "Convert2Diamond"})
-public class TypeInferenceApp {
+class TypeInferenceApp {
+	private TypeInferenceApp() {
+	}
+
 	// var cannot declare fields; it is allowed only for local variables with an initializer
 	// var name = "Guilherme";
 

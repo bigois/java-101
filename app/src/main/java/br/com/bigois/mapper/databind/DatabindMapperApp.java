@@ -6,7 +6,10 @@ import tools.jackson.databind.ObjectMapper;
 import java.util.Arrays;
 import java.util.List;
 
-public class DatabindMapperApp {
+class DatabindMapperApp {
+	private DatabindMapperApp() {
+	}
+
 	public static void main(String[] args) {
 		String body = """
 					[

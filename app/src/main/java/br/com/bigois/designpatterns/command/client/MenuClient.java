@@ -19,7 +19,7 @@ public class MenuClient implements AutoCloseable {
 		invoker = new CommandInvoker();
 	}
 
-	public void showMenuOptions() {
+	private void showMenuOptions() {
 		System.out.println("""
 				MENU OPTIONS
 				1. What time is it?
@@ -28,7 +28,7 @@ public class MenuClient implements AutoCloseable {
 				Choose an option (type 'exit' to quit):\s""");
 	}
 
-	public String getUserInput() {
+	private String getUserInput() {
 		return scanner.nextLine();
 	}
 

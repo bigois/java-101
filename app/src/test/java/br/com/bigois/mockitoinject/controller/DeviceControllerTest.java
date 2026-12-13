@@ -15,7 +15,7 @@ import java.math.BigDecimal;
 
 // Enable Mockito annotations without loading the Spring application context
 @ExtendWith(MockitoExtension.class)
-public class DeviceControllerTest {
+class DeviceControllerTest {
 	// Test the controller together with a real service and a mocked repository
 	private DeviceController controller;
 

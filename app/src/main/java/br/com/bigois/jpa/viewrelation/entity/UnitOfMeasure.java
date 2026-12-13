@@ -5,15 +5,15 @@ import br.com.bigois.jpa.viewrelation.id.UnitOfMeasureId;
 import jakarta.persistence.*;
 import lombok.*;
 
-@Getter
-@Setter
-@NoArgsConstructor
-@AllArgsConstructor
+@Getter(AccessLevel.PRIVATE)
+@Setter(AccessLevel.PRIVATE)
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
+@AllArgsConstructor(access = AccessLevel.PRIVATE)
 @ToString
 @Entity
 @Table(name = "SAH990")
 @IdClass(UnitOfMeasureId.class)
-public class UnitOfMeasure {
+class UnitOfMeasure {
 	@Id
 	@Column(name = "AH_FILIAL")
 	private String branch;

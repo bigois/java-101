@@ -14,6 +14,9 @@ import java.nio.charset.StandardCharsets;
 import java.util.Scanner;
 
 public class HttpRequestApp {
+	private HttpRequestApp() {
+	}
+
 	public static void main(String[] args) {
 		String title = getMovieTitle();
 		URI uri = buildUri(title);
@@ -24,7 +27,7 @@ public class HttpRequestApp {
 	}
 
 	// First, we need to get the API key
-	public static String getApiKey() {
+	private static String getApiKey() {
 		String apiKey = System.getenv("OMDB_API_KEY");
 		if (apiKey == null || apiKey.isBlank()) {
 			throw new RuntimeException("Environment variable OMDB_API_KEY must be set");
@@ -33,7 +36,7 @@ public class HttpRequestApp {
 	}
 
 	// Next, we need to get the movie title from the user
-	public static String getMovieTitle() {
+	private static String getMovieTitle() {
 		try (Scanner sc = new Scanner(System.in)) {
 			System.out.print("Enter the movie title to search for: ");
 			String title = sc.nextLine();
@@ -74,7 +77,7 @@ public class HttpRequestApp {
 	}
 
 	// Finally, we need to parse the response and display the movie information
-	public static ImdbMovie parseResponse(String response) {
+	private static ImdbMovie parseResponse(String response) {
 		Gson gson = new GsonBuilder().setFieldNamingPolicy(FieldNamingPolicy.UPPER_CAMEL_CASE).create();
 		return gson.fromJson(response, ImdbMovie.class);
 	}

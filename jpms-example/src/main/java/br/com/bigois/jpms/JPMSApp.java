@@ -5,7 +5,10 @@ import com.organacode.financial.util.FinancialUtils;
 // Experiment: uncomment this import and the two lines below, then compile
 // import com.organacode.financial.service.FinancialService;
 
-public class JPMSApp {
+class JPMSApp {
+	private JPMSApp() {
+	}
+
 	public static void main(String[] args) {
 		// Allowed: FinancialUtils belongs to an exported package
 		FinancialUtils financial = new FinancialUtils();

@@ -14,7 +14,7 @@ public class Supervisor extends AbstractReimbursementHandler {
 		super(next);
 	}
 
-	public Supervisor() {
+	private Supervisor() {
 		super();
 	}
 

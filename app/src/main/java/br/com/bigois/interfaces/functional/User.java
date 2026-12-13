@@ -6,20 +6,20 @@ package br.com.bigois.interfaces.functional;
 
 import java.time.LocalDate;
 
-public class User {
+class User {
 	private final String email;
 	private final LocalDate birthDate;
 
-	public User(String email, LocalDate birthDate) {
+	User(String email, LocalDate birthDate) {
 		this.email = email;
 		this.birthDate = birthDate;
 	}
 
-	public String getEmail() {
+	String getEmail() {
 		return email;
 	}
 
-	public LocalDate getBirthDate() {
+	LocalDate getBirthDate() {
 		return birthDate;
 	}
 

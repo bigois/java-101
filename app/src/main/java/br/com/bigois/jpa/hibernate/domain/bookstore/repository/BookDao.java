@@ -12,7 +12,7 @@ import java.util.Optional;
 public class BookDao {
 	private final EntityManager entityManager;
 
-	public List<Book> findAll() {
+	private List<Book> findAll() {
 		return entityManager
 				.createQuery("SELECT b FROM Book b", Book.class)
 				.getResultList();
@@ -22,14 +22,14 @@ public class BookDao {
 		return Optional.ofNullable(entityManager.find(Book.class, id));
 	}
 
-	public List<Book> findByLiteraryGenre(LiteraryGenre genre) {
+	private List<Book> findByLiteraryGenre(LiteraryGenre genre) {
 		return entityManager
 				.createQuery("SELECT b FROM Book b WHERE b.genre = :genre", Book.class)
 				.setParameter("genre", genre)
 				.getResultList();
 	}
 
-	public String findTitleById(Long id) {
+	private String findTitleById(Long id) {
 		return entityManager
 				.createQuery("SELECT b.title FROM Book b WHERE b.id = :id", String.class)
 				.setParameter("id", id)
@@ -41,12 +41,12 @@ public class BookDao {
 	}
 
 	// Return the managed instance so callers can keep modifying it
-	public Book update(Book entity) {
+	private Book update(Book entity) {
 		return entityManager.merge(entity);
 	}
 
 	// Delete the entity after ensuring it is managed
-	public void delete(Book entity) {
+	private void delete(Book entity) {
 		entity = update(entity);
 		entityManager.remove(entity);
 	}

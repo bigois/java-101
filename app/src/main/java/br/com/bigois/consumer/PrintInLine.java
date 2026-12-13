@@ -2,8 +2,8 @@ package br.com.bigois.consumer;
 
 import java.util.function.Consumer;
 
-public class PrintInLine implements Consumer<String> {
-	public static void printAsUnorderedList(String s) {
+class PrintInLine implements Consumer<String> {
+	static void printAsUnorderedList(String s) {
 		System.out.println("- " + s);
 	}
 

@@ -10,11 +10,11 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class JpaInsertWithRelationApp implements CommandLineRunner {
+class JpaInsertWithRelationApp implements CommandLineRunner {
 	private final CandidateRepository candidateRepository;
 	private final PoliticalPartyRepository politicalPartyRepository;
 
-	public JpaInsertWithRelationApp(CandidateRepository candidateRepository, PoliticalPartyRepository politicalPartyRepository) {
+	JpaInsertWithRelationApp(CandidateRepository candidateRepository, PoliticalPartyRepository politicalPartyRepository) {
 		this.candidateRepository = candidateRepository;
 		this.politicalPartyRepository = politicalPartyRepository;
 	}

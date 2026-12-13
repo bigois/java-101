@@ -13,7 +13,7 @@ package br.com.bigois.interfaces.functional;
  * These are just conventions, you can use any letter you want (e.g. <Pineapple>
  * is also valid)
  */
-public interface Validator<T> {
+interface Validator<T> {
 	static <T> void showValidatorResult(T value, Validator<T> validator) {
 		System.out.println(value + " is valid: " + validator.isValid(value));
 	}

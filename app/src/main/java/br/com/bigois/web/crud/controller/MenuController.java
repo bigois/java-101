@@ -14,25 +14,25 @@ import java.util.List;
 
 @RestController
 @RequestMapping(path = "/v1/menus", produces = MediaType.APPLICATION_JSON_VALUE)
-public class MenuController {
+class MenuController {
 	private final MenuService menuService;
 
-	public MenuController(MenuService menuService) {
+	MenuController(MenuService menuService) {
 		this.menuService = menuService;
 	}
 
 	@GetMapping
-	public List<MenuDto> getMenus() {
+	List<MenuDto> getMenus() {
 		return menuService.getMenus();
 	}
 
 	@GetMapping("/{id}/dishes")
-	public MenuDishesDto getMenuById(@PathVariable Long id) {
+	MenuDishesDto getMenuById(@PathVariable Long id) {
 		return menuService.getMenuById(id);
 	}
 
 	@GetMapping("/{menuId}/dishes/{dishId}")
-	public DishIngredientsDto getDishIngredientsByMenuIdAndDishId(@PathVariable Long menuId, @PathVariable Long dishId) {
+	DishIngredientsDto getDishIngredientsByMenuIdAndDishId(@PathVariable Long menuId, @PathVariable Long dishId) {
 		return menuService.getDishIngredientsByMenuIdAndDishId(menuId, dishId);
 	}
 }

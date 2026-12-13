@@ -8,7 +8,10 @@ import com.google.gson.GsonBuilder;
 
 import java.io.IOException;
 
-public class NestedMapperApp {
+class NestedMapperApp {
+	private NestedMapperApp() {
+	}
+
 	public static void main(String[] args) {
 		EntityMapper mapper = new EntityMapper();
 		Gson gson = new GsonBuilder().setPrettyPrinting().create();

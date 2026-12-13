@@ -5,7 +5,10 @@ import com.networknt.schema.Error;
 import java.util.List;
 import java.util.Locale;
 
-public class JsonSchemaApp {
+class JsonSchemaApp {
+	private JsonSchemaApp() {
+	}
+
 	public static void main(String[] args) {
 		// Set the default locale to English to ensure consistent error messages
 		Locale.setDefault(Locale.ENGLISH);

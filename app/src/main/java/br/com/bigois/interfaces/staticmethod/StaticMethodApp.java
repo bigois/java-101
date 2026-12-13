@@ -1,6 +1,9 @@
 package br.com.bigois.interfaces.staticmethod;
 
-public class StaticMethodApp {
+class StaticMethodApp {
+	private StaticMethodApp() {
+	}
+
 	public static void main(String[] args) {
 		Greeting brazilianPerson = new BrazilianPerson();
 		Greeting americanPerson = new AmericanPerson();

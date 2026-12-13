@@ -4,6 +4,7 @@ import br.com.bigois.jpa.hibernate.domain.orders.converter.OrderItemTypeConverte
 import jakarta.persistence.*;
 import jakarta.validation.constraints.PositiveOrZero;
 import jakarta.validation.constraints.Size;
+import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.NonNull;
@@ -11,8 +12,8 @@ import lombok.RequiredArgsConstructor;
 
 import java.math.BigDecimal;
 
-@Getter
-@NoArgsConstructor
+@Getter(AccessLevel.PRIVATE)
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 @RequiredArgsConstructor
 @Entity
 @Table(name = "items")
@@ -31,6 +32,7 @@ public class OrderItem {
 	@Convert(converter = OrderItemTypeConverter.class)
 	private OrderItemType type;
 
+	@Getter(AccessLevel.PACKAGE)
 	@NonNull
 	@PositiveOrZero
 	@Column(name = "unit_price", nullable = false, precision = 19, scale = 4)

@@ -8,15 +8,15 @@ import org.hibernate.type.SqlTypes;
 
 import java.math.BigDecimal;
 
-@Getter
-@Setter
-@NoArgsConstructor
-@AllArgsConstructor
+@Getter(AccessLevel.PRIVATE)
+@Setter(AccessLevel.PRIVATE)
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
+@AllArgsConstructor(access = AccessLevel.PRIVATE)
 @ToString
 @Entity
 @Table(name = "SC6990")
 @IdClass(SalesOrderItemId.class)
-public class SalesOrderItem {
+class SalesOrderItem {
 	@Id
 	@Column(name = "C6_FILIAL")
 	private String branch;

@@ -8,18 +8,18 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
-public class ListExamples {
+class ListExamples {
 	private final List<String> stringList = new ArrayList<>();
 	private final List<BankAccount> bankAccountList = new ArrayList<>();
 
-	public ListExamples() {
+	ListExamples() {
 		stringList.addAll(List.of("C", "A", "B"));
 		bankAccountList.addAll(List.of(
 				new BankAccount(1L, AccountType.PERSONAL, new BigDecimal("1000.00")),
 				new BankAccount(2L, AccountType.BUSINESS, new BigDecimal("500.00"))));
 	}
 
-	public void sortStringList() {
+	void sortStringList() {
 		System.out.println("String list before sort: " + stringList);
 
 		stringList.sort(Comparator.naturalOrder());
@@ -29,7 +29,7 @@ public class ListExamples {
 		System.out.println("String list after reverse sort: " + stringList);
 	}
 
-	public void sortBankAccountListByAccountType() {
+	void sortBankAccountListByAccountType() {
 		System.out.println("Bank account list before sort: " + bankAccountList);
 
 		bankAccountList.sort(Comparator.comparing((BankAccount account) -> {
@@ -43,14 +43,14 @@ public class ListExamples {
 		System.out.println("Bank account list after sort by account type: " + bankAccountList);
 	}
 
-	public void sortBankAccountListByBalance() {
+	void sortBankAccountListByBalance() {
 		System.out.println("Bank account list before sort: " + bankAccountList);
 
 		bankAccountList.sort(Comparator.comparing((BankAccount account) -> account.getBalance()));
 		System.out.println("Bank account list after sort by balance using lambda: " + bankAccountList);
 	}
 
-	public void sortBankAccountListById() {
+	void sortBankAccountListById() {
 		System.out.println("Bank account list before sort: " + bankAccountList);
 
 		bankAccountList.sort(Comparator.naturalOrder());

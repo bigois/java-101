@@ -8,7 +8,10 @@ import org.eclipse.collections.impl.collector.BigDecimalSummaryStatistics;
 import java.io.IOException;
 import java.math.RoundingMode;
 
-public class StreamsApp {
+class StreamsApp {
+	private StreamsApp() {
+	}
+
 	public static void main(String[] args) throws IOException {
 		EntityMapper mapper = new EntityMapper();
 		String data = FileReaderService.readWithInputStream("menu.json");

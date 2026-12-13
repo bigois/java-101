@@ -1,8 +1,9 @@
 package br.com.bigois.jpa.viewrelation.entity.types;
 
+import lombok.AccessLevel;
 import lombok.Getter;
 
-@Getter
+@Getter(AccessLevel.PRIVATE)
 public enum SalesOrderType {
 	N("Normal"),
 	D("Devolução de Compras"),

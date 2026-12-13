@@ -2,7 +2,10 @@ package br.com.bigois.mapper.simple;
 
 import br.com.bigois.mapper.EntityMapper;
 
-public class SimpleMapperApp {
+class SimpleMapperApp {
+	private SimpleMapperApp() {
+	}
+
 	public static void main(String[] args) {
 		EntityMapper mapper = new EntityMapper();
 		String json = """

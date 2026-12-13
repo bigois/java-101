@@ -4,7 +4,7 @@ import jakarta.persistence.*;
 import lombok.*;
 
 @Getter
-@NoArgsConstructor
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 @RequiredArgsConstructor
 @Entity
 @Table(name = "books")
@@ -13,10 +13,12 @@ public class Book {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 
+	@Getter(AccessLevel.PRIVATE)
 	@NonNull
 	@Column(nullable = false)
 	private String title;
 
+	@Getter(AccessLevel.PRIVATE)
 	@NonNull
 	@Column(nullable = false)
 	private String author;

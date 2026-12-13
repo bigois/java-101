@@ -11,7 +11,7 @@ public enum AccountType {
 		this.minScore = minScore;
 	}
 
-	public int getMinScore() {
+	private int getMinScore() {
 		return this.minScore;
 	}
 }

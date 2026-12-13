@@ -11,10 +11,10 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import java.util.List;
 
 @SpringBootApplication
-public class ViewWithRelationApp implements ApplicationRunner {
+class ViewWithRelationApp implements ApplicationRunner {
 	private final SalesOrderRepository salesOrderRepository;
 
-	public ViewWithRelationApp(SalesOrderRepository salesOrderRepository) {
+	ViewWithRelationApp(SalesOrderRepository salesOrderRepository) {
 		this.salesOrderRepository = salesOrderRepository;
 	}
 

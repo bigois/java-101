@@ -1,7 +1,10 @@
 package br.com.bigois.textblocks;
 
 @SuppressWarnings({"TextBlockMigration", "ConstantValue"})
-public class TextBlocksApp {
+class TextBlocksApp {
+	private TextBlocksApp() {
+	}
+
 	public static void main(String[] args) {
 		// Traditional string literals use concatenation and \n to represent multiple lines
 		// Double quotes inside the text must be escaped with \"

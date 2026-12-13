@@ -7,7 +7,10 @@ import br.com.bigois.interfaces.defaultmethod.PersonalAccount;
 
 import java.math.BigDecimal;
 
-public class PolymorphismApp {
+class PolymorphismApp {
+	private PolymorphismApp() {
+	}
+
 	public static void main(String[] args) {
 		PersonalAccount personalAccount = new PersonalAccount(1L);
 		BusinessAccount businessAccount = new BusinessAccount(2L);
@@ -22,7 +25,7 @@ public class PolymorphismApp {
 	}
 
 	// Polymorphism by accepting any SUBCLASS of BankAccount
-	public static void testOperations(BankAccount account) {
+	private static void testOperations(BankAccount account) {
 		System.out.println("=".repeat(40));
 		System.out.println("Account ID: " + account.getId() + " | " + "Account Type: " + account.getAccountType());
 		System.out.println("=".repeat(40));
@@ -35,7 +38,7 @@ public class PolymorphismApp {
 	}
 
 	// Polymorphism by accepting any class IMPLEMENTING BrokerAccount
-	public static void testInvestment(BrokerAccount account, BigDecimal amount) {
+	private static void testInvestment(BrokerAccount account, BigDecimal amount) {
 		BigDecimal investedAmount = account.simulateInvestment(amount);
 		System.out.println("Investment return: " + investedAmount);
 	}

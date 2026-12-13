@@ -12,10 +12,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 @SpringBootApplication
-public class JpaSimpleInsertApp implements CommandLineRunner {
+class JpaSimpleInsertApp implements CommandLineRunner {
 	private final PetRepository petRepository;
 
-	public JpaSimpleInsertApp(PetRepository petRepository) {
+	JpaSimpleInsertApp(PetRepository petRepository) {
 		this.petRepository = petRepository;
 	}
 

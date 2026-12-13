@@ -10,7 +10,10 @@ import java.net.URI;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 
-public class FileWriterApp {
+class FileWriterApp {
+	private FileWriterApp() {
+	}
+
 	public static void main(String[] args) {
 		Path filePath = Paths.get("docs", "matrix.json");
 		File file = filePath.toFile();
@@ -34,7 +37,7 @@ public class FileWriterApp {
 		}
 	}
 
-	public static String getMatrixJson() {
+	private static String getMatrixJson() {
 		URI uri = HttpRequestApp.buildUri("Matrix");
 		String body = HttpRequestApp.sendRequest(uri);
 

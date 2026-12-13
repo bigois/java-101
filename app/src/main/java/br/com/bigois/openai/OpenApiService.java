@@ -7,11 +7,11 @@ import com.openai.models.ReasoningEffort;
 import com.openai.models.chat.completions.ChatCompletion;
 import com.openai.models.chat.completions.ChatCompletionCreateParams;
 
-public class OpenApiService {
+class OpenApiService {
 	private final String openApiKey;
 	private final OpenAIClient client;
 
-	public OpenApiService() {
+	OpenApiService() {
 		openApiKey = System.getenv("OPENAI_API_KEY");
 		if (openApiKey == null || openApiKey.isEmpty()) {
 			throw new RuntimeException("Environment variable OPENAI_API_KEY must be set");
@@ -20,11 +20,11 @@ public class OpenApiService {
 		client = OpenAIOkHttpClient.fromEnv();
 	}
 
-	public String getOpenApiKey() {
+	private String getOpenApiKey() {
 		return openApiKey;
 	}
 
-	public String sendPrompt(String prompt) {
+	private String sendPrompt(String prompt) {
 		ChatCompletionCreateParams params = ChatCompletionCreateParams.builder()
 				.model(ChatModel.GPT_5_4_MINI)
 				.verbosity(ChatCompletionCreateParams.Verbosity.LOW)
@@ -36,7 +36,7 @@ public class OpenApiService {
 		return chatCompletion.choices().getFirst().message().content().orElse("");
 	}
 
-	public String translateToBrazilianPortuguese(String text) {
+	String translateToBrazilianPortuguese(String text) {
 		String prompt = "Translate the following text to Brazilian Portuguese: " + text;
 		return sendPrompt(prompt);
 	}

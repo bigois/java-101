@@ -8,11 +8,11 @@ import java.net.URI;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 
-public class MyMemoryService {
-	public MyMemoryService() {
+class MyMemoryService {
+	MyMemoryService() {
 	}
 
-	public String translateToBrazilianPortuguese(String text) {
+	String translateToBrazilianPortuguese(String text) {
 		String langPair = URLEncoder.encode("en|pt-br", StandardCharsets.UTF_8);
 		URI uri = URI.create("https://api.mymemory.translated.net/get?q=" + URLEncoder.encode(text, StandardCharsets.UTF_8) + "&langpair=" + langPair);
 		String responseBody = HttpRequestApp.sendRequest(uri);

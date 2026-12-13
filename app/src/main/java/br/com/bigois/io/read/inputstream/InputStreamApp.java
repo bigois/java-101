@@ -5,7 +5,10 @@ import org.json.JSONObject;
 
 import java.io.IOException;
 
-public class InputStreamApp {
+class InputStreamApp {
+	private InputStreamApp() {
+	}
+
 	public static void main(String[] args) {
 		try {
 			String data = FileReaderService.readWithInputStream("sample.json");

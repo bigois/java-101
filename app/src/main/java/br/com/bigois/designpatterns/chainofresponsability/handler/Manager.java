@@ -14,7 +14,7 @@ public class Manager extends AbstractReimbursementHandler {
 		super(next);
 	}
 
-	public Manager() {
+	private Manager() {
 		super();
 	}
 

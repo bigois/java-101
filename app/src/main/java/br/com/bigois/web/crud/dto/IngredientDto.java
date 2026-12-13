@@ -2,10 +2,10 @@ package br.com.bigois.web.crud.dto;
 
 import br.com.bigois.web.crud.model.Ingredient;
 
-public record IngredientDto(
+record IngredientDto(
 		String name
 ) {
-	public IngredientDto(Ingredient ingredient) {
+	IngredientDto(Ingredient ingredient) {
 		this(
 				ingredient.getName()
 		);

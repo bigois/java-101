@@ -14,7 +14,7 @@ public class PoliticalParty {
 	@Column(nullable = false)
 	private String name;
 
-	public PoliticalParty() {
+	protected PoliticalParty() {
 	}
 
 	public PoliticalParty(String name) {

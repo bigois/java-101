@@ -9,7 +9,7 @@ import br.com.bigois.designpatterns.strategy.validation.strategy.StandardRegistr
 
 import java.util.List;
 
-public class StrategyApp {
+class StrategyApp {
 	private StrategyApp() {
 	}
 

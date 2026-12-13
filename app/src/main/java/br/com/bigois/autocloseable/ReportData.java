@@ -7,26 +7,26 @@ import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 
-public class ReportData {
+class ReportData {
 	private final List<Person> personList;
 	private final List<String> columns;
 	private final Path reportPath;
 
-	public ReportData() {
+	ReportData() {
 		this.personList = initiatePersonList();
 		this.columns = initiateColumns();
 		this.reportPath = initiateReportPath();
 	}
 
-	public List<Person> getPersonList() {
+	List<Person> getPersonList() {
 		return personList;
 	}
 
-	public List<String> getColumns() {
+	List<String> getColumns() {
 		return columns;
 	}
 
-	public Path getReportPath() {
+	Path getReportPath() {
 		return reportPath;
 	}
 
@@ -43,7 +43,7 @@ public class ReportData {
 		return people;
 	}
 
-	public List<String> initiateColumns() {
+	private List<String> initiateColumns() {
 		List<String> columns = new ArrayList<>();
 
 		columns.add("First name");

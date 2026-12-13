@@ -2,7 +2,10 @@ package br.com.bigois.interfaces.classicinterface;
 
 import java.math.BigDecimal;
 
-public class ClassicInterfaceApp {
+class ClassicInterfaceApp {
+	private ClassicInterfaceApp() {
+	}
+
 	public static void main(String[] args) {
 		BankAccount account1 = new BankAccount(1L, AccountType.PERSONAL);
 		BankAccount account2 = new BankAccount(2L, AccountType.PERSONAL);
