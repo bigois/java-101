@@ -8,6 +8,7 @@ import br.com.bigois.jpa.hibernate.domain.orders.repository.OrderItemDao;
 import br.com.bigois.jpa.hibernate.domain.orders.repository.PurchaseOrderDao;
 import br.com.bigois.jpa.hibernate.domain.orders.repository.SupplierDao;
 import br.com.bigois.jpa.hibernate.domain.orders.vo.PurchaseReportVO;
+import br.com.bigois.jpa.hibernate.domain.orders.vo.SupplierPurchaseReportVO;
 import br.com.bigois.jpa.hibernate.util.JpaUtil;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityTransaction;
@@ -59,11 +60,14 @@ public class OrderDemo {
 	}
 
 	private static void demonstratePurchaseReport() {
-		System.out.println("\n--- Purchase report ---");
+		System.out.println("\n--- Purchases by product and supplier ---");
 
         try (EntityManager entityManager = JpaUtil.getEntityManager()) {
-            List<PurchaseReportVO> report = new PurchaseOrderDao(entityManager).getPurchaseReport();
-			report.forEach(System.out::println);
+            List<PurchaseReportVO> purchasesByProduct = new PurchaseOrderDao(entityManager).getPurchaseReport();
+			purchasesByProduct.forEach(System.out::println);
+
+			List<SupplierPurchaseReportVO> purchasesBySupplier = new PurchaseOrderDao(entityManager).getSupplierPurchaseReport();
+			purchasesBySupplier.forEach(System.out::println);
         }
 	}
 }

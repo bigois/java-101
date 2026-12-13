@@ -2,6 +2,7 @@ package br.com.bigois.jpa.hibernate.domain.orders.repository;
 
 import br.com.bigois.jpa.hibernate.domain.orders.model.PurchaseOrder;
 import br.com.bigois.jpa.hibernate.domain.orders.vo.PurchaseReportVO;
+import br.com.bigois.jpa.hibernate.domain.orders.vo.SupplierPurchaseReportVO;
 import jakarta.persistence.EntityManager;
 import lombok.AllArgsConstructor;
 
@@ -23,6 +24,7 @@ public class PurchaseOrderDao {
 	}
 
 	public List<PurchaseReportVO> getPurchaseReport() {
+		// Implicit constructor projection provided by Hibernate
 		return entityManager.createQuery("""
 					SELECT product.name, SUM(line.quantity), MAX(purchase.orderDate)
 					FROM PurchaseOrder purchase
@@ -31,5 +33,18 @@ public class PurchaseOrderDao {
 					GROUP BY product.id
 					ORDER BY 2 DESC
 				""", PurchaseReportVO.class).getResultList();
+	}
+
+	public List<SupplierPurchaseReportVO> getSupplierPurchaseReport() {
+		// Explicit constructor projection using standard JPA syntax
+		return entityManager.createQuery("""
+					SELECT NEW br.com.bigois.jpa.hibernate.domain.orders.vo.SupplierPurchaseReportVO(
+						supplier.name, SUM(purchase.total)
+					)
+					FROM PurchaseOrder purchase
+					JOIN purchase.supplier supplier
+					GROUP BY supplier.id, supplier.name
+					ORDER BY supplier.name
+				""", SupplierPurchaseReportVO.class).getResultList();
 	}
 }
