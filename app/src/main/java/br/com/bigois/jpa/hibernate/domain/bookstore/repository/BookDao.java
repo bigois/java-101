@@ -24,7 +24,7 @@ public class BookDao {
 
 	private List<Book> findByLiteraryGenre(LiteraryGenre genre) {
 		return entityManager
-				.createQuery("SELECT b FROM Book b WHERE b.genre = :genre", Book.class)
+				.createNamedQuery("Book.findByLiteraryGenre", Book.class)
 				.setParameter("genre", genre)
 				.getResultList();
 	}

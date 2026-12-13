@@ -8,6 +8,7 @@ import lombok.*;
 @RequiredArgsConstructor
 @Entity
 @Table(name = "books")
+@NamedQuery(name = "Book.findByLiteraryGenre", query = "SELECT b FROM Book b WHERE b.genre = :genre")
 public class Book {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
