@@ -7,6 +7,7 @@ import br.com.bigois.jpa.hibernate.domain.orders.model.Supplier;
 import br.com.bigois.jpa.hibernate.domain.orders.repository.OrderItemDao;
 import br.com.bigois.jpa.hibernate.domain.orders.repository.PurchaseOrderDao;
 import br.com.bigois.jpa.hibernate.domain.orders.repository.SupplierDao;
+import br.com.bigois.jpa.hibernate.domain.orders.vo.PurchaseReportVO;
 import br.com.bigois.jpa.hibernate.util.JpaUtil;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityTransaction;
@@ -14,12 +15,14 @@ import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
 public class OrderDemo {
 	public static void run() {
 		demonstrateManagedEntity();
 		demonstrateAggregateFunction();
+		demonstratePurchaseReport();
 	}
 
 	private static void demonstrateManagedEntity() {
@@ -53,5 +56,14 @@ public class OrderDemo {
 			BigDecimal total = new PurchaseOrderDao(entityManager).sumTotalPurchases();
 			System.out.println("Total purchases: " + total);
 		}
+	}
+
+	private static void demonstratePurchaseReport() {
+		System.out.println("\n--- Purchase report ---");
+
+        try (EntityManager entityManager = JpaUtil.getEntityManager()) {
+            List<PurchaseReportVO> report = new PurchaseOrderDao(entityManager).getPurchaseReport();
+			report.forEach(System.out::println);
+        }
 	}
 }
