@@ -1,4 +1,4 @@
-package br.com.bigois.jpa.hibernate.domain;
+package br.com.bigois.jpa.hibernate.bookstore.domain;
 
 public enum LiteraryGenre {
 	FANTASY,

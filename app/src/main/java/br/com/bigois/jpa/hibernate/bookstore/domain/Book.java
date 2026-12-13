@@ -1,4 +1,4 @@
-package br.com.bigois.jpa.hibernate.domain;
+package br.com.bigois.jpa.hibernate.bookstore.domain;
 
 import jakarta.persistence.*;
 import lombok.*;

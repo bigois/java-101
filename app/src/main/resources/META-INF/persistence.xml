@@ -5,8 +5,8 @@
              xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_2.xsd">
     <!-- RESOURCE_LOCAL is the default in Java SE and lets the application manage transactions through the EntityManager -->
     <persistence-unit name="h2-persistence-unit" transaction-type="RESOURCE_LOCAL">
-        <class>br.com.bigois.jpa.hibernate.domain.Book</class>
-        <class>br.com.bigois.jpa.hibernate.domain.BookChapter</class>
+        <class>br.com.bigois.jpa.hibernate.bookstore.domain.Book</class>
+        <class>br.com.bigois.jpa.hibernate.bookstore.domain.BookChapter</class>
         <properties>
             <property name="jakarta.persistence.jdbc.driver" value="org.h2.Driver"/>
             <property name="jakarta.persistence.jdbc.url" value="jdbc:h2:mem:hibernate_example"/>

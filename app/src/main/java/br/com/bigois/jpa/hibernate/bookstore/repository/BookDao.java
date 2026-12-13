@@ -1,7 +1,7 @@
-package br.com.bigois.jpa.hibernate.repository;
+package br.com.bigois.jpa.hibernate.bookstore.repository;
 
-import br.com.bigois.jpa.hibernate.domain.Book;
-import br.com.bigois.jpa.hibernate.domain.LiteraryGenre;
+import br.com.bigois.jpa.hibernate.bookstore.domain.Book;
+import br.com.bigois.jpa.hibernate.bookstore.domain.LiteraryGenre;
 import jakarta.persistence.EntityManager;
 import lombok.AllArgsConstructor;
 
