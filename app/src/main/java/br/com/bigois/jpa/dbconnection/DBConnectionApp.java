@@ -9,15 +9,16 @@ import br.com.bigois.jpa.dbconnection.factory.DBConnectionFactory;
 import br.com.bigois.jpa.dbconnection.service.CourseService;
 import br.com.bigois.jpa.dbconnection.service.LessonService;
 
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
+
 import java.io.IOException;
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.List;
 
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
 class DBConnectionApp {
-	private DBConnectionApp() {
-	}
-
 	public static void main(String[] args) {
 		DBConnectionFactory dbConnector = getDBConnectionFactory();
 

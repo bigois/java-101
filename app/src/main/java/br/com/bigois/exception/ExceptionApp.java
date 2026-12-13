@@ -3,12 +3,13 @@ package br.com.bigois.exception;
 import br.com.bigois.interfaces.classicinterface.BankAccount;
 import br.com.bigois.interfaces.defaultmethod.PersonalAccount;
 
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
+
 import java.math.BigDecimal;
 
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
 class ExceptionApp {
-	private ExceptionApp() {
-	}
-
 	public static void main(String[] args) {
 		BankAccount account = new PersonalAccount(1L);
 		Long userId = 2L;

@@ -1,11 +1,12 @@
 package br.com.bigois.interfaces.defaultmethod;
 
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
+
 import java.math.BigDecimal;
 
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
 class DefaultMethodApp {
-	private DefaultMethodApp() {
-	}
-
 	public static void main(String[] args) {
 		PersonalAccount personalAccount = new PersonalAccount(1L);
 		BusinessAccount businessAccount = new BusinessAccount(2L);

@@ -4,15 +4,16 @@ import br.com.bigois.optional.Person;
 import org.apache.poi.ss.usermodel.*;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
+
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.List;
 
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
 class AutoCloseableApp {
-	private AutoCloseableApp() {
-	}
-
 	public static void main(String[] args) throws IOException {
 		// Get report data and settings
 		ReportData reportData = new ReportData();

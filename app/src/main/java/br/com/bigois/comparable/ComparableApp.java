@@ -1,9 +1,10 @@
 package br.com.bigois.comparable;
 
-class ComparableApp {
-	private ComparableApp() {
-	}
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
 
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
+class ComparableApp {
 	public static void main(String[] args) {
 		ListExamples arrayListExamples = new ListExamples();
 

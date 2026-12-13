@@ -2,12 +2,13 @@ package br.com.bigois.methodreference;
 
 import br.com.bigois.optional.Person;
 
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
+
 import java.util.List;
 
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
 class MethodReferenceApp {
-	private MethodReferenceApp() {
-	}
-
 	public static void main(String[] args) {
 		List<String> familyMembers = List.of("Guilherme", "Danna", "Bernardo", "Henrique");
 		familyMembers.forEach(System.out::println);

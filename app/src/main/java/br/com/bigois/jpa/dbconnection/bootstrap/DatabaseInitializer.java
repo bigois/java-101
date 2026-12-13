@@ -2,16 +2,17 @@ package br.com.bigois.jpa.dbconnection.bootstrap;
 
 import br.com.bigois.io.FileReaderService;
 
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
+
 import java.io.IOException;
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.List;
 
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
 public final class DatabaseInitializer {
-	private DatabaseInitializer() {
-	}
-
 	public static void initializeDatabase(Connection connection) throws IOException, SQLException {
 		List<String> statements = List.of(
 				FileReaderService.readWithInputStream("sql/dbconnection/drop-lessons.sql"),

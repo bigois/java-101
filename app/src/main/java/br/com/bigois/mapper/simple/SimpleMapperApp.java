@@ -1,11 +1,11 @@
 package br.com.bigois.mapper.simple;
 
 import br.com.bigois.mapper.EntityMapper;
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
 
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
 class SimpleMapperApp {
-	private SimpleMapperApp() {
-	}
-
 	public static void main(String[] args) {
 		EntityMapper mapper = new EntityMapper();
 		String json = """

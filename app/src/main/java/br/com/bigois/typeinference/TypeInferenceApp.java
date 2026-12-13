@@ -1,12 +1,13 @@
 package br.com.bigois.typeinference;
 
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
+
 import java.util.HashMap;
 
 @SuppressWarnings({"unused", "MismatchedQueryAndUpdateOfCollection", "Convert2Diamond"})
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
 class TypeInferenceApp {
-	private TypeInferenceApp() {
-	}
-
 	// var cannot declare fields; it is allowed only for local variables with an initializer
 	// var name = "Guilherme";
 

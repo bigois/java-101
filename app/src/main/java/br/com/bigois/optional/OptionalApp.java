@@ -1,9 +1,10 @@
 package br.com.bigois.optional;
 
-class OptionalApp {
-	private OptionalApp() {
-	}
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
 
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
+class OptionalApp {
 	public static void main(String[] args) {
 		Person person = new Person("Guilherme", "Bigois");
 		System.out.println("First name: " + person.getFirstName());

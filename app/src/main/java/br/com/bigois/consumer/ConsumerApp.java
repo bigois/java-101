@@ -1,14 +1,15 @@
 package br.com.bigois.consumer;
 
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
+
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
 import java.util.function.Consumer;
 
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
 class ConsumerApp {
-	private ConsumerApp() {
-	}
-
 	public static void main(String[] args) {
 		List<String> names = Arrays.asList("Alice", "Bob", "Charlie");
 

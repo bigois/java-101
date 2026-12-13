@@ -4,16 +4,17 @@ import br.com.bigois.httprequest.HttpRequestApp;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
+
 import java.io.File;
 import java.io.FileWriter;
 import java.net.URI;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
 class FileWriterApp {
-	private FileWriterApp() {
-	}
-
 	public static void main(String[] args) {
 		Path filePath = Paths.get("docs", "matrix.json");
 		File file = filePath.toFile();

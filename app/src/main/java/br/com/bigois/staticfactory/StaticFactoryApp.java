@@ -1,12 +1,13 @@
 package br.com.bigois.staticfactory;
 
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
+
 import java.util.*;
 
 @SuppressWarnings({"unused", "Java9CollectionFactory"})
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
 class StaticFactoryApp {
-	private StaticFactoryApp() {
-	}
-
 	public static void main(String[] args) {
 		// AVAILABLE BEFORE JAVA 9: Collections.unmodifiableList() returns an unmodifiable view of the backing list.
 		// Changes made directly to fruits are reflected in unmodifiableFruits.

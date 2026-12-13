@@ -7,12 +7,13 @@ import br.com.bigois.designpatterns.strategy.validation.CustomerValidator;
 import br.com.bigois.designpatterns.strategy.validation.strategy.QuickRegistrationValidator;
 import br.com.bigois.designpatterns.strategy.validation.strategy.StandardRegistrationValidator;
 
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
+
 import java.util.List;
 
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
 class StrategyApp {
-	private StrategyApp() {
-	}
-
 	public static void main(String[] args) {
 		CustomerValidator genderValidator = new CustomerGenderValidator();
 		QuickRegistrationValidator quickValidator = new QuickRegistrationValidator();

@@ -3,12 +3,13 @@ package br.com.bigois.mapper.dto;
 import br.com.bigois.io.FileReaderService;
 import br.com.bigois.mapper.EntityMapper;
 
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
+
 import java.io.IOException;
 
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
 class DtoMapperApp {
-	private DtoMapperApp() {
-	}
-
 	public static void main(String[] args) {
 		EntityMapper mapper = new EntityMapper();
 

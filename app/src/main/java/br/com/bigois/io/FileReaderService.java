@@ -1,13 +1,14 @@
 package br.com.bigois.io;
 
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
+
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
 public final class FileReaderService {
-	private FileReaderService() {
-	}
-
 	public static String readWithInputStream(String file) throws IOException {
 		// getResourceAsStream expects a file inside the resources folder
 		try (InputStream inputStream = FileReaderService.class

@@ -1,11 +1,12 @@
 package br.com.bigois.scanner;
 
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
+
 import java.util.Scanner;
 
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
 class ScannerApp {
-	private ScannerApp() {
-	}
-
 	public static void main(String[] args) {
 		Scanner sc = new Scanner(System.in);
 

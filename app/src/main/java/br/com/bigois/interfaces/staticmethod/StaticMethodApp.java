@@ -1,9 +1,10 @@
 package br.com.bigois.interfaces.staticmethod;
 
-class StaticMethodApp {
-	private StaticMethodApp() {
-	}
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
 
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
+class StaticMethodApp {
 	public static void main(String[] args) {
 		Greeting brazilianPerson = new BrazilianPerson();
 		Greeting americanPerson = new AmericanPerson();

@@ -1,14 +1,15 @@
 package br.com.bigois;
 
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
+
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.util.Set;
 
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
 public class MainAppRunner {
-	private MainAppRunner() {
-	}
-
 	public static int runInNewProcess(Class<?> mainClass, String input) throws IOException, InterruptedException {
 		return runInNewProcess(mainClass, input, null);
 	}

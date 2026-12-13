@@ -2,13 +2,14 @@ package br.com.bigois.jsonschema;
 
 import com.networknt.schema.Error;
 
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
+
 import java.util.List;
 import java.util.Locale;
 
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
 class JsonSchemaApp {
-	private JsonSchemaApp() {
-	}
-
 	public static void main(String[] args) {
 		// Set the default locale to English to ensure consistent error messages
 		Locale.setDefault(Locale.ENGLISH);

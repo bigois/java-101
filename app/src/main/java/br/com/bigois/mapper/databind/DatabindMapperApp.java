@@ -3,13 +3,14 @@ package br.com.bigois.mapper.databind;
 import br.com.bigois.optional.Person;
 import tools.jackson.databind.ObjectMapper;
 
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
+
 import java.util.Arrays;
 import java.util.List;
 
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
 class DatabindMapperApp {
-	private DatabindMapperApp() {
-	}
-
 	public static void main(String[] args) {
 		String body = """
 					[

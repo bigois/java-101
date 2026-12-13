@@ -1,10 +1,11 @@
 package br.com.bigois.textblocks;
 
-@SuppressWarnings({"TextBlockMigration", "ConstantValue"})
-class TextBlocksApp {
-	private TextBlocksApp() {
-	}
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
 
+@SuppressWarnings({"TextBlockMigration", "ConstantValue"})
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
+class TextBlocksApp {
 	public static void main(String[] args) {
 		// Traditional string literals use concatenation and \n to represent multiple lines
 		// Double quotes inside the text must be escaped with \"
