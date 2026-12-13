@@ -2,7 +2,6 @@ package br.com.bigois.mockitoinject.service;
 
 import br.com.bigois.mockitoinject.domain.Device;
 import br.com.bigois.mockitoinject.repository.DeviceRepository;
-import jakarta.persistence.EntityNotFoundException;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.BDDMockito;
@@ -55,10 +54,9 @@ class DeviceServiceInjectMocksTest {
 	}
 
 	@Test
-	void shouldThrowExceptionWhenDeviceNotFound() {
+	void shouldReturnEmptyWhenDeviceNotFound() {
 		Long deviceId = 2L;
-		BDDMockito.given(service.getDeviceById(deviceId)).willThrow(
-				new EntityNotFoundException("Device ID " + deviceId + " not found"));
+		BDDMockito.given(repository.findById(deviceId)).willReturn(Optional.empty());
 
 		Optional<Device> deviceById = service.getDeviceById(deviceId);
 		assertTrue(deviceById.isEmpty());

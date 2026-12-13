@@ -12,7 +12,7 @@ Examples of testing the device service and controller with Mockito and Spring MV
 
 ## Learning Notes
 
-- `DeviceServiceInjectMocksTest` uses `@InjectMocks` to create a real service with a mocked repository. Its current stubbing calls the real service methods during setup; the exception test also configures an exception but expects an empty result.
+- `DeviceServiceInjectMocksTest` uses `@InjectMocks` to create a real service with a mocked repository. The missing-device test stubs the repository to return `Optional.empty()` and verifies that the service returns an empty result. The other two tests call the service during stubbing.
 - `DeviceControllerTest` creates a real controller and service manually, with a mocked repository. It captures the device passed to `save`.
 - `DeviceControllerInjectMocksTest` uses `@InjectMocks` to create a real controller and inject a mocked service. It checks the returned status and body and verifies the service call, without starting Spring or a database.
 - `DeviceControllerWebTest` uses `@WebMvcTest`, `MockMvc` and `@MockitoBean` to test the HTTP layer. It checks that a negative price produces HTTP 400 and does not call the service.
