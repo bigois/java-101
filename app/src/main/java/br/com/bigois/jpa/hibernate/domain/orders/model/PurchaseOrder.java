@@ -2,10 +2,12 @@ package br.com.bigois.jpa.hibernate.domain.orders.model;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.PositiveOrZero;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.NonNull;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -31,6 +33,11 @@ public class PurchaseOrder {
 	@ManyToOne(fetch = FetchType.LAZY, optional = false)
 	private Supplier supplier;
 
+	@NonNull
+	@PositiveOrZero
+	@Column(name = "total", nullable = false, precision = 19, scale = 4)
+	private BigDecimal total = BigDecimal.ZERO;
+
 	public PurchaseOrder(@NonNull Supplier supplier) {
 		this.supplier = supplier;
 		this.orderDate = LocalDate.now();
@@ -38,5 +45,6 @@ public class PurchaseOrder {
 
 	public void addItem(OrderItem item, Integer quantity) {
 		items.add(new PurchaseOrderItem(item, quantity, item.getUnitPrice(), this));
+		total = total.add(item.getUnitPrice().multiply(BigDecimal.valueOf(quantity)));
 	}
 }
