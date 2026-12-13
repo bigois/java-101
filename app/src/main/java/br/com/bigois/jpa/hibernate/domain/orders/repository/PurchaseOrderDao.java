@@ -4,6 +4,7 @@ import br.com.bigois.jpa.hibernate.domain.orders.model.PurchaseOrder;
 import jakarta.persistence.EntityManager;
 import lombok.AllArgsConstructor;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
 
@@ -33,5 +34,11 @@ public class PurchaseOrderDao {
 		if (entity.getId() != null) {
 			findById(entity.getId()).ifPresent(entityManager::remove);
 		}
+	}
+
+	public BigDecimal sumTotalPurchases() {
+		return entityManager
+				.createQuery("SELECT SUM(e.total) FROM PurchaseOrder e", BigDecimal.class)
+				.getSingleResult();
 	}
 }

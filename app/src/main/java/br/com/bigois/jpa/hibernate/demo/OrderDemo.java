@@ -19,6 +19,7 @@ import java.math.BigDecimal;
 public class OrderDemo {
 	public static void run() {
 		demonstrateManagedEntity();
+		demonstrateAggregateFunction();
 	}
 
 	private static void demonstrateManagedEntity() {
@@ -42,6 +43,15 @@ public class OrderDemo {
 			new PurchaseOrderDao(entityManager).save(order);
 
 			transaction.commit();
+		}
+	}
+
+	private static void demonstrateAggregateFunction() {
+		System.out.println("\n--- Aggregate functions ---");
+
+		try (EntityManager entityManager = JpaUtil.getEntityManager()) {
+			BigDecimal total = new PurchaseOrderDao(entityManager).sumTotalPurchases();
+			System.out.println("Total purchases: " + total);
 		}
 	}
 }
