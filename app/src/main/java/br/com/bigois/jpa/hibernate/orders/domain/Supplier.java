@@ -1,0 +1,29 @@
+package br.com.bigois.jpa.hibernate.orders.domain;
+
+import jakarta.persistence.*;
+import jakarta.validation.constraints.Size;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.NonNull;
+import lombok.RequiredArgsConstructor;
+
+@NoArgsConstructor
+@RequiredArgsConstructor
+@Getter
+@Entity
+@Table(name = "suppliers")
+public class Supplier {
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	private Long id;
+
+	@NonNull
+	@Column(nullable = false)
+	@Size(min = 3, max = 100)
+	private String name;
+
+	@NonNull
+	@Column(nullable = false)
+	@Size(min = 11, max = 14)
+	private String document;
+}
