@@ -63,9 +63,11 @@ public class OrderDemo {
 		System.out.println("\n--- Purchases by product and supplier ---");
 
         try (EntityManager entityManager = JpaUtil.getEntityManager()) {
-            List<PurchaseReportVO> purchasesByProduct = new PurchaseOrderDao(entityManager).getPurchaseReport();
+            // SELECT product.name, SUM(line.quantity), MAX(purchase.orderDate)
+			List<PurchaseReportVO> purchasesByProduct = new PurchaseOrderDao(entityManager).getPurchaseReport();
 			purchasesByProduct.forEach(System.out::println);
 
+			// SELECT NEW br.com.bigois.jpa.hibernate.domain.orders.vo.SupplierPurchaseReportVO(supplier.name, SUM(purchase.total))
 			List<SupplierPurchaseReportVO> purchasesBySupplier = new PurchaseOrderDao(entityManager).getSupplierPurchaseReport();
 			purchasesBySupplier.forEach(System.out::println);
         }
