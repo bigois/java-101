@@ -26,7 +26,7 @@ public class PurchaseOrderDao {
 	public List<PurchaseReportVO> getPurchaseReport() {
 		// Implicit constructor projection provided by Hibernate
 		return entityManager.createQuery("""
-					SELECT product.name, SUM(line.quantity), MAX(purchase.orderDate)
+					SELECT product.name, SUM(line.quantity), MAX(purchase.info.orderDate)
 					FROM PurchaseOrder purchase
 					JOIN purchase.items line
 					JOIN line.orderItem product
@@ -42,7 +42,7 @@ public class PurchaseOrderDao {
 						supplier.name, SUM(purchase.total)
 					)
 					FROM PurchaseOrder purchase
-					JOIN purchase.supplier supplier
+					JOIN purchase.info.supplier supplier
 					GROUP BY supplier.id, supplier.name
 					ORDER BY supplier.name
 				""", SupplierPurchaseReportVO.class).getResultList();

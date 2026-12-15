@@ -63,7 +63,7 @@ public class OrderDemo {
 		System.out.println("\n--- Purchases by product and supplier ---");
 
         try (EntityManager entityManager = JpaUtil.getEntityManager()) {
-            // SELECT product.name, SUM(line.quantity), MAX(purchase.orderDate)
+			// SELECT product.name, SUM(line.quantity), MAX(purchase.info.orderDate)
 			List<PurchaseReportVO> purchasesByProduct = new PurchaseOrderDao(entityManager).getPurchaseReport();
 			purchasesByProduct.forEach(System.out::println);
 

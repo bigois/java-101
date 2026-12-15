@@ -22,17 +22,12 @@ public class PurchaseOrder {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 
-	@NonNull
-	@Column(name = "order_date", nullable = false)
-	private LocalDate orderDate;
+	@Embedded
+	private PurchaseInfo info;
 
 	@NotEmpty
 	@OneToMany(mappedBy = "purchaseOrder", cascade = CascadeType.ALL, orphanRemoval = true)
 	private List<PurchaseOrderItem> items = new ArrayList<>();
-
-	@NonNull
-	@ManyToOne(fetch = FetchType.LAZY, optional = false)
-	private Supplier supplier;
 
 	@NonNull
 	@PositiveOrZero
@@ -40,8 +35,7 @@ public class PurchaseOrder {
 	private BigDecimal total = BigDecimal.ZERO;
 
 	public PurchaseOrder(@NonNull Supplier supplier) {
-		this.supplier = supplier;
-		this.orderDate = LocalDate.now();
+		info = new PurchaseInfo(LocalDate.now(), supplier);
 	}
 
 	public void addItem(OrderItem item, Integer quantity) {
