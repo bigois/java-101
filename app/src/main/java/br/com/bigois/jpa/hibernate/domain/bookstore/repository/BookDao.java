@@ -50,4 +50,10 @@ public class BookDao {
 		entity = update(entity);
 		entityManager.remove(entity);
 	}
+
+	public List<Book> findAllBook() {
+		return entityManager
+				.createQuery("SELECT b FROM Book b JOIN FETCH b.chapters", Book.class)
+				.getResultList();
+	}
 }

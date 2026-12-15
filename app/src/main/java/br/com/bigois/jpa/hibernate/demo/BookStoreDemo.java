@@ -20,6 +20,7 @@ public class BookStoreDemo {
 		demonstrateFlush();
 		demonstrateDetachedEntity();
 		demonstrateNamedQuery();
+		demonstrateJoinFetch();
 	}
 
 	private static void demonstrateManagedEntity() {
@@ -95,6 +96,16 @@ public class BookStoreDemo {
 		try (EntityManager entityManager = JpaUtil.getEntityManager()) {
 			List<Book> books = new BookDao(entityManager).findByLiteraryGenre(LiteraryGenre.SCIENCE_FICTION);
 			System.out.println("Books found: " + books.size());
+		}
+	}
+
+	private static void demonstrateJoinFetch() {
+		System.out.println("\n--- JOIN FETCH ---");
+
+		try (EntityManager entityManager = JpaUtil.getEntityManager()) {
+			new BookDao(entityManager)
+					.findAllBook()
+					.forEach(System.out::println);
 		}
 	}
 }

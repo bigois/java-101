@@ -3,7 +3,11 @@ package br.com.bigois.jpa.hibernate.domain.bookstore.model;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Getter
+@ToString
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @RequiredArgsConstructor
 @Entity
@@ -29,4 +33,7 @@ public class Book {
 	@Enumerated(EnumType.STRING)
 	@Column(nullable = false)
 	private LiteraryGenre genre;
+
+	@OneToMany(mappedBy = "book", cascade = CascadeType.ALL, orphanRemoval = true)
+	private List<BookChapter> chapters = new ArrayList<>();
 }
