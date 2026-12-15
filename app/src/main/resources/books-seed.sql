@@ -15,3 +15,15 @@ INSERT INTO book_chapters (title, book_id)
 SELECT CONCAT('Chapter ', chapters.chapter_number), books.id
 FROM books
 CROSS JOIN SYSTEM_RANGE(1, 2) AS chapters(chapter_number);
+
+INSERT INTO books (id, title, author, genre) VALUES
+    (11, 'A Guide to Middle-earth', 'Morgan Reed', 'FANTASY'),
+    (12, 'A Field Guide to Dune', 'Alex Rivera', 'SCIENCE_FICTION'),
+    (13, 'A Guide to Victorian London', 'Taylor Blake', 'HISTORICAL_FICTION');
+
+INSERT INTO guides (book_id, is_illustrated) VALUES
+    (11, TRUE),
+    (12, FALSE),
+    (13, TRUE);
+
+ALTER TABLE books ALTER COLUMN id RESTART WITH 14;
