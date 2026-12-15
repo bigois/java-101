@@ -2,6 +2,7 @@ package br.com.bigois.jpa.hibernate.demo;
 
 import br.com.bigois.jpa.hibernate.domain.bookstore.model.Book;
 import br.com.bigois.jpa.hibernate.domain.bookstore.model.BookChapter;
+import br.com.bigois.jpa.hibernate.domain.bookstore.model.Guide;
 import br.com.bigois.jpa.hibernate.domain.bookstore.model.LiteraryGenre;
 import br.com.bigois.jpa.hibernate.domain.bookstore.repository.BookChapterDao;
 import br.com.bigois.jpa.hibernate.domain.bookstore.repository.BookDao;
@@ -21,6 +22,7 @@ public class BookStoreDemo {
 		demonstrateDetachedEntity();
 		demonstrateNamedQuery();
 		demonstrateJoinFetch();
+		demonstrateInheritance();
 	}
 
 	private static void demonstrateManagedEntity() {
@@ -130,6 +132,15 @@ public class BookStoreDemo {
 			// WHERE 1=1
 			List<Book> books4 = bookDao.findBookByCriteria(null, null);
 			System.out.println("bookDao.findBookByCriteria(null, null) found: " + books4.size());
+		}
+	}
+
+	private static void demonstrateInheritance() {
+		System.out.println("\n--- Inheritance ---");
+
+		try (EntityManager entityManager = JpaUtil.getEntityManager()) {
+			Guide retrievedGuide = entityManager.find(Guide.class, 12L);
+			System.out.println("Retrieved Guide: " + retrievedGuide);
 		}
 	}
 }
