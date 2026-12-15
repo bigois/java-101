@@ -3,6 +3,10 @@ package br.com.bigois.jpa.hibernate.domain.bookstore.repository;
 import br.com.bigois.jpa.hibernate.domain.bookstore.model.Book;
 import br.com.bigois.jpa.hibernate.domain.bookstore.model.LiteraryGenre;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 import lombok.AllArgsConstructor;
 
 import java.util.List;
@@ -54,6 +58,35 @@ public class BookDao {
 	public List<Book> findAllBook() {
 		return entityManager
 				.createQuery("SELECT b FROM Book b JOIN FETCH b.chapters", Book.class)
+				.getResultList();
+	}
+
+	public List<Book> findBookByCriteria(Long id, LiteraryGenre genre) {
+		// Create a CriteriaBuilder instance to construct the query
+		CriteriaBuilder builder = entityManager.getCriteriaBuilder();
+
+		// Create a CriteriaQuery instance for the Book entity
+		CriteriaQuery<Book> query = builder.createQuery(Book.class);
+
+		// Define the root of the query (the Book entity)
+		Root<Book> from = query.from(Book.class);
+
+		// Build the query dynamically based on the provided parameters
+		Predicate filters = builder.and();
+
+		// Add conditions based on the provided parameters
+		if (id != null) {
+			filters = builder.and(filters, builder.equal(from.get("id"), id));
+		}
+		if (genre != null) {
+			filters = builder.and(filters, builder.equal(from.get("genre"), genre));
+		}
+
+		// Apply the filters to the query
+		query.where(filters);
+
+		return entityManager
+				.createQuery(query)
 				.getResultList();
 	}
 }

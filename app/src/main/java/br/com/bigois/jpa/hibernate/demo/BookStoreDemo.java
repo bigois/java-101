@@ -108,4 +108,28 @@ public class BookStoreDemo {
 					.forEach(System.out::println);
 		}
 	}
+
+	private static void demonstrateCriteriaQuery() {
+		System.out.println("\n--- Criteria query ---");
+
+		try (EntityManager entityManager = JpaUtil.getEntityManager()) {
+			BookDao bookDao = new BookDao(entityManager);
+
+			// WHERE 1=1 AND b1_0.id=? AND b1_0.genre=?
+			List<Book> books1 = bookDao.findBookByCriteria(1L, LiteraryGenre.SCIENCE_FICTION);
+			System.out.println("bookDao.findBookByCriteria(1L, LiteraryGenre.SCIENCE_FICTION) found: " + books1.size());
+
+			// WHERE 1=1 AND b1_0.genre=?
+			List<Book> books2 = bookDao.findBookByCriteria(null, LiteraryGenre.SCIENCE_FICTION);
+			System.out.println("bookDao.findBookByCriteria(null, LiteraryGenre.SCIENCE_FICTION) found: " + books2.size());
+
+			// WHERE 1=1 AND b1_0.id=?
+			List<Book> books3 = bookDao.findBookByCriteria(1L, null);
+			System.out.println("bookDao.findBookByCriteria(1L, null) found: " + books3.size());
+
+			// WHERE 1=1
+			List<Book> books4 = bookDao.findBookByCriteria(null, null);
+			System.out.println("bookDao.findBookByCriteria(null, null) found: " + books4.size());
+		}
+	}
 }
