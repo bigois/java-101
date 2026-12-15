@@ -16,9 +16,12 @@
             <property name="jakarta.persistence.jdbc.url" value="jdbc:h2:mem:hibernate_example"/>
             <property name="jakarta.persistence.jdbc.user" value="sa"/>
             <property name="jakarta.persistence.jdbc.password" value=""/>
-            <!-- Hibernate runs orders-seed.sql after creating the H2 schema to populate it -->
+            <!-- Hibernate loads the seed scripts after creating the H2 schema -->
             <property name="jakarta.persistence.schema-generation.database.action" value="create"/>
-            <property name="jakarta.persistence.sql-load-script-source" value="orders-seed.sql"/>
+            <!-- For a single seed script, use the standard JPA property below in place of hibernate.hbm2ddl.import_files -->
+            <!-- <property name="jakarta.persistence.sql-load-script-source" value="orders-seed.sql"/> -->
+            <!-- For multiple seed scripts, list the files in execution order separated by commas -->
+            <property name="hibernate.hbm2ddl.import_files" value="orders-seed.sql,books-seed.sql"/>
             <property name="hibernate.hbm2ddl.import_files_sql_extractor" value="multi-line"/>
             <property name="hibernate.show_sql" value="true"/>
             <property name="hibernate.format_sql" value="true"/>
