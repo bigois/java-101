@@ -13,6 +13,7 @@ import java.util.List;
 @Entity
 @Table(name = "books")
 @NamedQuery(name = "Book.findByLiteraryGenre", query = "SELECT b FROM Book b WHERE b.genre = :genre")
+@Inheritance(strategy = InheritanceType.JOINED)
 public class Book {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
