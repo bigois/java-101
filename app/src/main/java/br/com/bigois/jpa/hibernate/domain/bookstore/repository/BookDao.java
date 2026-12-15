@@ -22,7 +22,7 @@ public class BookDao {
 		return Optional.ofNullable(entityManager.find(Book.class, id));
 	}
 
-	private List<Book> findByLiteraryGenre(LiteraryGenre genre) {
+	public List<Book> findByLiteraryGenre(LiteraryGenre genre) {
 		return entityManager
 				.createNamedQuery("Book.findByLiteraryGenre", Book.class)
 				.setParameter("genre", genre)

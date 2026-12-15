@@ -11,12 +11,15 @@ import jakarta.persistence.EntityTransaction;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 
+import java.util.List;
+
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
 public class BookStoreDemo {
 	public static void run() {
 		demonstrateManagedEntity();
 		demonstrateFlush();
 		demonstrateDetachedEntity();
+		demonstrateNamedQuery();
 	}
 
 	private static void demonstrateManagedEntity() {
@@ -83,6 +86,15 @@ public class BookStoreDemo {
 			BookDao bookDao = new BookDao(entityManager);
 			Book storedBook = bookDao.findById(book.getId()).orElseThrow();
 			System.out.println("Book genre in database: " + storedBook.getGenre());
+		}
+	}
+
+	private static void demonstrateNamedQuery() {
+		System.out.println("\n--- Named query ---");
+
+		try (EntityManager entityManager = JpaUtil.getEntityManager()) {
+			List<Book> books = new BookDao(entityManager).findByLiteraryGenre(LiteraryGenre.SCIENCE_FICTION);
+			System.out.println("Books found: " + books.size());
 		}
 	}
 }
