@@ -1,5 +1,7 @@
 # java-101
 
+[![Gradle Tests](https://github.com/bigois/java-101/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/bigois/java-101/actions/workflows/ci.yml?query=branch%3Amain)
+
 This is a study project where I collect practical examples of language features and ecosystem libraries, from basics to more advanced topics, as I learn (or review) each subject.
 
 It's not an application with a single purpose — it's a living repository, meant to keep growing with new packages and examples over time.
