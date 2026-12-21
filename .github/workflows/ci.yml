@@ -22,3 +22,29 @@ jobs:
       # Uses Bash so the wrapper can run without the executable bit
       # Runs the tests in all Gradle modules
       - run: bash ./gradlew test --no-daemon
+
+      # Publishes the Gradle XML results even when tests fail
+      - name: Publish test summary
+        if: ${{ !cancelled() }}
+        run: |
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          from xml.etree import ElementTree
+
+          total = failed = skipped = 0
+          for report in Path.cwd().glob('**/build/test-results/test/TEST-*.xml'):
+              suite = ElementTree.parse(report).getroot()
+              total += int(suite.get('tests', 0))
+              failed += int(suite.get('failures', 0)) + int(suite.get('errors', 0))
+              skipped += int(suite.get('skipped', 0))
+
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as summary:
+              print('### Gradle test results\n', file=summary)
+              if total == 0:
+                  print('No test results were generated.', file=summary)
+              else:
+                  print('| Passed | Failed | Skipped | Total |', file=summary)
+                  print('| ---: | ---: | ---: | ---: |', file=summary)
+                  print(f'| {total - failed - skipped} | {failed} | {skipped} | {total} |', file=summary)
+          PY
