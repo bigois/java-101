@@ -130,4 +130,8 @@ tasks.withType(Javadoc).configureEach {
 tasks.named('test') {
     useJUnitPlatform()
     systemProperty 'file.encoding', 'UTF-8'
+
+    testLogging {
+        events 'passed', 'skipped', 'failed'
+    }
 }
