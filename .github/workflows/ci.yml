@@ -1,0 +1,24 @@
+name: Java CI
+
+# Runs when a push updates main
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  test:
+    # Runs the job on a GitHub-hosted Ubuntu runner
+    runs-on: ubuntu-latest
+    steps:
+      # Checks out the code from the pushed commit
+      - uses: actions/checkout@v7
+      # Sets up Temurin JDK 21 to match the project's Gradle toolchain
+      - uses: actions/setup-java@v6
+        with:
+          # Temurin is Eclipse Adoptium's OpenJDK distribution
+          distribution: temurin
+          java-version: '21'
+      # Uses Bash so the wrapper can run without the executable bit
+      # Runs the tests in all Gradle modules
+      - run: bash ./gradlew test --no-daemon
