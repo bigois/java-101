@@ -1,51 +1,21 @@
 # Strategy Pattern
 
-Defines interchangeable validation strategies for customer registration. The application validates the gender code, then uses it to select a strategy through a shared interface.
+Both calculators delegate to an interchangeable strategy through an interface. Each strategy implements its own calculation.
 
-## Responsibilities
+| Example | How the strategy is selected | How it is used |
+| --- | --- | --- |
+| [Simple Strategy](simple) | Pass a `PaymentStrategy` to the `PaymentCalculator` constructor. | `calculate(amount)` uses that strategy for each call. |
+| [Strategy with a static registry](staticregistry) | Pass a `FreightType` to `FreightCalculator.calculate(type, weightInKg)`. | The calculator looks up the strategy in the `EnumMap` it populated at construction. |
 
-1. **Application entry point (`StrategyApp`)** builds the sample requests, filters out unsupported gender codes, and selects the validator for each remaining request.
-2. **Strategy interface (`CustomerValidator`)** defines `validate(CustomerRegistrationRequest)` for strategies and individual field validators.
-3. **Quick strategy (`QuickRegistrationValidator`)** checks the customer's name and birth date.
-4. **Standard strategy (`StandardRegistrationValidator`)** reuses the quick strategy's checks and also validates the email address and phone number.
-5. **Registration request (`CustomerRegistrationRequest`)** carries the input fields, including the raw gender code.
-6. **Customer (`Customer`)** copies the accepted request into private final fields and converts the birth date and gender into `LocalDate` and `Gender`.
+If the freight lookup returns `null`, the calculator throws `FreightArgumentException`, a subclass of `IllegalArgumentException`.
 
-## Learning Notes
+## Running the examples
 
-- The common gender check accepts `M` and `F`. The `switch` selects the quick strategy for `M` and the standard strategy for `F`. Both run through `validator.validate(request)`.
-- Each strategy keeps its list of validators and uses `allMatch()` to stop at the first failed check.
-- The standard strategy requires valid contact details in addition to the personal checks. In the sample, it rejects both of Jane Smith's requests because the email address is invalid.
-- `StrategyApp` has a private constructor because it only exposes a static entry point. `Customer` has a public request constructor because `StrategyApp` calls it from another package.
+Run [StrategyApp](StrategyApp.java) with Java 21. It uses a payment amount of `100.00` and a shipment of `2.5 kg`. The rates are illustrative.
 
-## Concept Flow
-
-```mermaid
-flowchart TD
-    App["StrategyApp"] -->|M| Quick["QuickRegistrationValidator"]
-    App -->|F| Standard["StandardRegistrationValidator"]
-    Quick -.->|implements| Contract["CustomerValidator"]
-    Standard -.->|implements| Contract
-    Standard -->|reuses personal checks| Quick
-```
-
-## Implementation Flow
-
-```mermaid
-flowchart TD
-    Request["Registration request"] --> Input{"Gender code is M or F?"}
-    Input -->|Yes| Strategy{"Selected strategy passes?"}
-    Input -->|No| Rejected["Skip request"]
-    Strategy -->|Yes| Customer["Create Customer"]
-    Strategy -->|No| Rejected
-```
-
-## Running the Example
-
-Run [StrategyApp](StrategyApp.java) from your IDE with Java 21. Of the sample requests, only John Doe's produces a customer.
-
-| Sample | Gender code | Strategy | Result |
-| --- | --- | --- | --- |
-| Jane Smith with an invalid email (two identical requests) | `F` | Standard | Both requests are rejected by the email validator. |
-| John Doe with valid personal details | `M` | Quick | Accepted. |
-| Alex Johnson | `OTHER` | Skipped | Rejected before strategy selection. |
+| Strategy | Rule | Result |
+| --- | --- | --- |
+| Pix | Original amount | `100.00` |
+| Credit card | Adds 3% | `103.00` |
+| Standard freight | `5.00` per kg | `12.50` |
+| Express freight | `8.00` per kg | `20.00` |

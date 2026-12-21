@@ -1,50 +1,36 @@
 package br.com.bigois.designpatterns.strategy;
 
-import br.com.bigois.designpatterns.strategy.domain.Customer;
-import br.com.bigois.designpatterns.strategy.dto.CustomerRegistrationRequest;
-import br.com.bigois.designpatterns.strategy.validation.CustomerGenderValidator;
-import br.com.bigois.designpatterns.strategy.validation.CustomerValidator;
-import br.com.bigois.designpatterns.strategy.validation.strategy.QuickRegistrationValidator;
-import br.com.bigois.designpatterns.strategy.validation.strategy.StandardRegistrationValidator;
+import br.com.bigois.designpatterns.strategy.simple.PaymentCalculator;
+import br.com.bigois.designpatterns.strategy.simple.strategy.CreditCardPayment;
+import br.com.bigois.designpatterns.strategy.simple.strategy.PixPayment;
+import br.com.bigois.designpatterns.strategy.staticregistry.FreightCalculator;
+import br.com.bigois.designpatterns.strategy.staticregistry.domain.FreightType;
 
-import lombok.AccessLevel;
-import lombok.NoArgsConstructor;
+import java.math.BigDecimal;
 
-import java.util.List;
-
-@NoArgsConstructor(access = AccessLevel.PRIVATE)
 class StrategyApp {
-	public static void main(String[] args) {
-		CustomerValidator genderValidator = new CustomerGenderValidator();
-		QuickRegistrationValidator quickValidator = new QuickRegistrationValidator();
-		CustomerValidator standardValidator = new StandardRegistrationValidator(quickValidator);
-
-		List<Customer> customersToCreate = sampleRegistrations().stream()
-				.filter(genderValidator::validate)
-				.filter(request -> {
-					CustomerValidator validator = switch (request.gender()) {
-						case "M" -> quickValidator;
-						case "F" -> standardValidator;
-						default -> standardValidator;
-					};
-					return validator.validate(request);
-				})
-				.map(Customer::new)
-				.toList();
-
-		customersToCreate.forEach(customer -> System.out.println("Customer created: " + customer));
+	private StrategyApp() {
 	}
 
-	private static List<CustomerRegistrationRequest> sampleRegistrations() {
-		return List.of(
-				new CustomerRegistrationRequest("Jane Smith", "1985-05-15",
-						"F", "invalid-email", "987-654-3210"),
-				new CustomerRegistrationRequest("Jane Smith", "1985-05-15",
-						"F", "invalid-email", "987-654-3210"),
-				new CustomerRegistrationRequest("John Doe", "1990-01-01",
-						"M", "john.doe@example.com", "123-456-7890"),
-				new CustomerRegistrationRequest("Alex Johnson", "2000-12-31",
-						"OTHER", "alex.johnson@example.com", "555-555-5555")
-		);
+	public static void main(String[] args) {
+		showSimpleStrategy();
+		showStaticStrategy();
+	}
+
+	private static void showSimpleStrategy() {
+		BigDecimal amount = new BigDecimal("100.00");
+		PaymentCalculator pix = new PaymentCalculator(new PixPayment());
+		PaymentCalculator creditCard = new PaymentCalculator(new CreditCardPayment());
+
+		System.out.println("Pix total: " + pix.calculate(amount));
+		System.out.println("Credit card total: " + creditCard.calculate(amount));
+	}
+
+	private static void showStaticStrategy() {
+		BigDecimal weightInKg = new BigDecimal("2.5");
+		FreightCalculator calculator = new FreightCalculator();
+
+		System.out.println("Standard freight: " + calculator.calculate(FreightType.STANDARD, weightInKg));
+		System.out.println("Express freight: " + calculator.calculate(FreightType.EXPRESS, weightInKg));
 	}
 }
