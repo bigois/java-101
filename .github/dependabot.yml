@@ -1,0 +1,16 @@
+# Dependabot configuration format version
+version: 2
+
+# Dependabot checks for new versions weekly and opens pull requests for available updates
+updates:
+  # Scan the Gradle project root, which contains settings.gradle and gradle/libs.versions.toml
+  - package-ecosystem: gradle
+    directory: "/"
+    schedule:
+      interval: weekly
+
+  # For GitHub Actions, "/" tells Dependabot to scan .github/workflows
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
