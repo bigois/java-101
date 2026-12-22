@@ -24,6 +24,9 @@ Serves as a personal study reference, with no fixed roadmap — new topics and r
 
 ## Structure
 
+- [`docs/`](docs) contains project documentation, including the [Java coding standards](docs/CODING-STANDARDS.md).
+- `output/` contains local example files and generated reports and is ignored by Git.
+
 ### Gradle modules
 
 - [`app/`](app) contains the Java and Spring examples. Its main sources are under [`app/src/main/java/br/com/bigois/`](app/src/main/java/br/com/bigois), and its tests are under [`app/src/test/java/`](app/src/test/java).

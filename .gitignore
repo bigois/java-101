@@ -10,9 +10,6 @@ build
 # Ignore VS Code workspace settings
 .vscode/*
 
-# Ignore docs folder
-docs/*
-
 # Ignore local example output
 /output/
 app/bin/*
