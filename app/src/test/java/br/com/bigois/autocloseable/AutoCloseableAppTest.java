@@ -16,11 +16,9 @@ class AutoCloseableAppTest {
 
 	@Test
 	void shouldRunMain() throws Exception {
-		Files.createDirectories(tempDir.resolve("docs"));
-
 		int exitCode = MainAppRunner.runInNewProcess(AutoCloseableApp.class, "", tempDir);
 
 		assertEquals(0, exitCode);
-		assertTrue(Files.exists(tempDir.resolve("docs").resolve("people-report.xlsx")));
+		assertTrue(Files.exists(tempDir.resolve("output").resolve("people-report.xlsx")));
 	}
 }

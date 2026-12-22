@@ -7,7 +7,7 @@ Creates an Excel report while using try-with-resources to close the workbook and
 1. **Report Data Provider (`ReportData`):** supplies people, column names, and the output path.
 2. **Report Builder (`AutoCloseableApp`):** creates the sheet, styles the header, writes rows, and saves the workbook.
 3. **Workbook (`XSSFWorkbook`):** holds the Excel sheets, cells, and styles.
-4. **File Output (`FileOutputStream`):** writes the workbook to `docs/people-report.xlsx`.
+4. **File Output (`FileOutputStream`):** writes the workbook to `output/people-report.xlsx`.
 
 ## Learning Notes
 
@@ -32,5 +32,5 @@ flowchart LR
     ReportData --> AutoCloseableApp
     AutoCloseableApp --> XSSFWorkbook
     XSSFWorkbook -->|write| FileOutputStream
-    FileOutputStream --> Report["docs/people-report.xlsx"]
+    FileOutputStream --> Report["output/people-report.xlsx"]
 ```

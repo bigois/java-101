@@ -12,6 +12,9 @@ build
 
 # Ignore docs folder
 docs/*
+
+# Ignore local example output
+/output/
 app/bin/*
 
 # Ignore IntelliJ IDEA project files

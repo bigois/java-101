@@ -7,7 +7,7 @@ Fetches the movie Matrix from OMDb, formats its JSON, and writes it to a local f
 1. **Application Entry Point (`FileWriterApp`):** prepares the destination, checks whether it exists, and writes the content.
 2. **HTTP Helper (`HttpRequestApp`):** builds the OMDb URI and retrieves the response body.
 3. **JSON Formatter (`Gson`):** parses the response and serializes it with pretty printing.
-4. **Text Output (`FileWriter`):** writes the JSON to `docs/matrix.json` and closes automatically.
+4. **Text Output (`FileWriter`):** writes the JSON to `output/matrix.json` and closes automatically.
 
 ## Learning Notes
 
@@ -32,7 +32,7 @@ flowchart LR
 ```mermaid
 flowchart LR
     FileWriterApp --> Directories["Create Parent Directories"]
-    Directories --> Check["Check docs/matrix.json"]
+    Directories --> Check["Check output/matrix.json"]
     Check -->|new file| Json["getMatrixJson via HttpRequestApp and Gson"]
     Json --> FileWriter
 ```

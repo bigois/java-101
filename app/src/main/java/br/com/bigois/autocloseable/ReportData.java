@@ -54,7 +54,7 @@ class ReportData {
 	}
 
 	private Path initiateReportPath() {
-		Path folder = Paths.get("docs");
+		Path folder = Paths.get("output");
 		Path report = folder.resolve("people-report.xlsx");
 
 		return report;

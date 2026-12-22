@@ -9,6 +9,7 @@ import lombok.NoArgsConstructor;
 
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 
@@ -20,6 +21,7 @@ class AutoCloseableApp {
 		List<Person> people = reportData.getPersonList();
 		List<String> columns = reportData.getColumns();
 		Path reportPath = reportData.getReportPath();
+		Files.createDirectories(reportPath.getParent());
 
 		// Generate report using try-with-resources to ensure proper resource management
 		try (XSSFWorkbook workbook = new XSSFWorkbook();

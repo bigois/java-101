@@ -16,7 +16,7 @@ import java.nio.file.Paths;
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
 class FileWriterApp {
 	public static void main(String[] args) {
-		Path filePath = Paths.get("docs", "matrix.json");
+		Path filePath = Paths.get("output", "matrix.json");
 		File file = filePath.toFile();
 
 		// Ensure the parent directories exist before writing to the file

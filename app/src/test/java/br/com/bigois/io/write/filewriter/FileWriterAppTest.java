@@ -16,9 +16,9 @@ class FileWriterAppTest {
 
 	@Test
 	void shouldRunMainWhenFileAlreadyExists() throws Exception {
-		Path docs = tempDir.resolve("docs");
-		Files.createDirectories(docs);
-		Files.writeString(docs.resolve("matrix.json"), "{}", StandardCharsets.UTF_8);
+		Path output = tempDir.resolve("output");
+		Files.createDirectories(output);
+		Files.writeString(output.resolve("matrix.json"), "{}", StandardCharsets.UTF_8);
 
 		int exitCode = MainAppRunner.runInNewProcess(FileWriterApp.class, "", tempDir);
 
