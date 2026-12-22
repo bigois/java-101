@@ -13,6 +13,10 @@
 
 - Before writing or modifying Java code, read and follow [CODING-STANDARDS.md](docs/CODING-STANDARDS.md).
 
+## Writing Style
+
+- Before writing or editing documentation or code comments, read and follow [WRITING-STYLE.md](docs/WRITING-STYLE.md).
+
 ## Repository Documentation
 
 - Whenever a change adds a directory to the repository, update the `Structure` section of the root `README.md` in the
