@@ -6,6 +6,9 @@ on:
     branches:
       - main
 
+permissions:
+  contents: read
+
 jobs:
   test:
     # Runs the job on a GitHub-hosted Ubuntu runner
