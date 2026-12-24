@@ -12,7 +12,8 @@ Demonstrates a successful JSON response and centralized handling of a controller
 ## Learning Notes
 
 - `@RestControllerAdvice` centralizes exception handling for the controllers in this application context.
-- The shared servlet prefix is `/api`; the controller maps `/v1/exception`.
+- The shared servlet prefix is `/api`.
+  The controller uses `ApiRoutes.EXCEPTIONS_V1` to map `/v1/exception`.
 - `GET /api/v1/exception/ok` returns HTTP 200 with a JSON message.
 - `GET /api/v1/exception/entityNotFound` throws an exception; the local JSON object created before the throw is never returned.
 - The current handler always uses `badRequest()`, so this `EntityNotFoundException` produces HTTP 400, not HTTP 404.

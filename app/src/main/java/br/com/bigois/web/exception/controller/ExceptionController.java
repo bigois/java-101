@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping(path = "/v1/exception", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(path = ApiRoutes.EXCEPTIONS_V1, produces = MediaType.APPLICATION_JSON_VALUE)
 class ExceptionController {
 	@GetMapping(path = "/ok", produces = MediaType.APPLICATION_JSON_VALUE)
 	ResponseEntity<String> getOK() {
