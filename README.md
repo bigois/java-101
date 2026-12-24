@@ -56,6 +56,8 @@ The [`gradle/`](gradle) directory contains the version catalog and Gradle Wrappe
 - **jsonschema** — JSON validation
 - **openai** — OpenAI API integration
 - **jpa** — persistence with JDBC, JPA, Hibernate and Spring Data JPA
+  - [`app/src/main/java/br/com/bigois/jpa/orderintegrity/`](app/src/main/java/br/com/bigois/jpa/orderintegrity) demonstrates a named unique constraint and duplicate-order exception translation.
+  - [`app/src/test/java/br/com/bigois/jpa/orderintegrity/`](app/src/test/java/br/com/bigois/jpa/orderintegrity) verifies constraint violations against H2.
 - **staticfactory** — object creation with static factory methods
 - **switchexpressions** — value-returning switch expressions
 - **textblocks** — multiline string literals
