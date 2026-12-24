@@ -23,6 +23,7 @@ class StreamsApp {
 		System.out.println("All items:\n" + streamService.getAllItems());
 		System.out.println("\nItems with price over 40:\n" + streamService.getItemsWithPriceOver40());
 		System.out.println("\nTags to remove:\n" + streamService.getTagsToRemove());
+		System.out.println("\nUnavailable items by category:\n" + streamService.countUnavailableItemsByCategory());
 		System.out.println("\nTop expensive items:\n" + streamService.getTopExpensiveItems());
 		System.out.println("\nTime to prepare all items:\n" + streamService.getTimeToPrepareAllItems());
 

@@ -14,6 +14,8 @@ Queries a nested menu with streams, lambdas, method references, and BigDecimal s
 - `getAllItems()`: create a mutable list, visit each category, and add its items to that list. This is the imperative example described in the comments.
 - `getItemsWithPriceOver40()`: stream categories, flatten item lists with `flatMap()`, filter prices greater than `40`, then `count()`. It returns a count, despite the method's name.
 - `getTagsToRemove()`: flatten items, keep unavailable ones, flatten their tags, remove duplicates with `distinct()`, and collect with `toList()`. It does not remove tags from the menu.
+- `countUnavailableItemsByCategory()`: emit the category name for each unavailable item, then use `groupingBy()` and `counting()` to count those items per category.
+  Categories with no unavailable items are absent from the result.
 - `getTopExpensiveItems()`: flatten items, sort by price descending, keep the first three with `limit(3)`, and collect.
 - `getTimeToPrepareAllItems()`: flatten items, map each preparation time, and sum with `reduce(0, Integer::sum)`.
 - `getPriceStatistics()`: gather all items and collect their prices with `Collectors2.summarizingBigDecimal(Item::price)`.
@@ -32,6 +34,6 @@ flowchart LR
 flowchart LR
     Json["menu.json"] --> Mapping["FileReaderService and EntityMapper"] --> Menu
     Menu --> StreamService
-    StreamService --> Results["Counts, Tags, Top Items, Time, Statistics"]
+    StreamService --> Results["Counts, Tags, Counts by Category, Top Items, Time, Statistics"]
     Results --> StreamsApp
 ```

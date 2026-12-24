@@ -9,6 +9,9 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
 class StreamService {
 	private final Menu menu;
@@ -59,6 +62,19 @@ class StreamService {
 				.flatMap(item -> item.tags().stream())
 				.distinct()
 				.toList();
+	}
+
+	/*
+	 * Step 1: find unavailable items in each category
+	 * Step 2: emit the category name once for each unavailable item
+	 * Step 3: group by category name and count the occurrences
+	 */
+	Map<String, Long> countUnavailableItemsByCategory() {
+		return menu.categories().stream()
+				.flatMap(category -> category.items().stream()
+						.filter(item -> !item.available())
+						.map(item -> category.name()))
+				.collect(Collectors.groupingBy(Function.identity(), Collectors.counting()));
 	}
 
 	/*
