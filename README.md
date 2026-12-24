@@ -51,6 +51,7 @@ The [`gradle/`](gradle) directory contains the version catalog and Gradle Wrappe
 - **mockitoinject** — testing services and controllers with Mockito
 - **io** — input and output operations
 - **scanner** — console input
+- [`app/src/main/java/br/com/bigois/sealedtypes/`](app/src/main/java/br/com/bigois/sealedtypes) — sealed types and pattern matching with `instanceof` and `switch`
 - **httprequest** — HTTP communication
 - **jsonschema** — JSON validation
 - **openai** — OpenAI API integration
